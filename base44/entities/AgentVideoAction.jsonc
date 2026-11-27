@@ -1,0 +1,128 @@
+{
+  "name": "AgentVideoAction",
+  "type": "object",
+  "properties": {
+    "agent_id": {
+      "type": "string",
+      "description": "Id of the CustomAgent (or built-in agent id) these clips belong to."
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "action",
+        "transition"
+      ],
+      "default": "action",
+      "description": "action = a scene the AI can be in (loops while idle, triggered by spoken keywords). transition = videos played when switching from one action to another."
+    },
+    "label": {
+      "type": "string",
+      "description": "Name of this action, e.g. 'Standing in kitchen'."
+    },
+    "sort_order": {
+      "type": "number",
+      "default": 0
+    },
+    "is_default": {
+      "type": "boolean",
+      "default": false,
+      "description": "The idle action \u2014 its video loops as the AI's live video backdrop whenever the call isn't in a triggered action."
+    },
+    "loop_mode": {
+      "type": "string",
+      "enum": [
+        "loop_last",
+        "loop_all",
+        "sequence"
+      ],
+      "default": "loop_last",
+      "description": "loop_last = the last video loops forever. loop_all = all videos loop as a cycle. sequence = play through once, then return to the default action."
+    },
+    "videos": {
+      "type": "array",
+      "default": [],
+      "description": "The clips for this action, in order. Each can carry spoken keywords so 'read me chapter 3' or 'can I microwave that?' plays that exact recording.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string",
+            "description": "Title of this clip, e.g. 'Chapter 3' or 'Standing by the microwave'."
+          },
+          "keywords": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": [],
+            "description": "Spoken phrases that trigger this clip, e.g. 'chapter 3', 'microwave that'."
+          },
+          "loop": {
+            "type": "boolean",
+            "default": false,
+            "description": "This exact video loops forever once it starts (until another clip is triggered)."
+          },
+          "with_sound": {
+            "type": "boolean",
+            "default": false,
+            "description": "True = a recorded story/song clip that plays WITH sound over the call (mic pauses so it doesn't echo) \u2014 the AI's own voice, no credits. False = a silent scene clip that plays as the live video backdrop."
+          }
+        }
+      }
+    },
+    "from_action_id": {
+      "type": "string",
+      "description": "For transitions: the action being switched FROM."
+    },
+    "to_action_id": {
+      "type": "string",
+      "description": "For transitions: the action being switched TO."
+    }
+  },
+  "required": [
+    "agent_id",
+    "label"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

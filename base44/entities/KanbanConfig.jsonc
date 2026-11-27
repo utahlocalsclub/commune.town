@@ -1,0 +1,75 @@
+{
+  "name": "KanbanConfig",
+  "type": "object",
+  "properties": {
+    "columns": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "description": "Map of board key \u2192 phase names in order. Any key is allowed so custom pipelines can be stored."
+    },
+    "board_names": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Map of board key \u2192 user-facing display name. The key is the internal ID (never changes); the value is what users see."
+    },
+    "board_order": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Board keys in display order, so pipeline tab order persists across devices."
+    },
+    "color_legends": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "columns"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

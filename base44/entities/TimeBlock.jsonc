@@ -1,0 +1,102 @@
+{
+  "name": "TimeBlock",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "calls",
+        "demos",
+        "gym",
+        "meal",
+        "tasks",
+        "meeting",
+        "custom"
+      ],
+      "default": "custom"
+    },
+    "day_of_week": {
+      "type": "number",
+      "description": "0=Sunday \u2026 6=Saturday. Used when is_recurring is true."
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Specific date for one-off blocks (used when is_recurring is false)."
+    },
+    "start_time": {
+      "type": "string",
+      "description": "HH:MM (24h)"
+    },
+    "end_time": {
+      "type": "string",
+      "description": "HH:MM (24h)"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "is_recurring": {
+      "type": "boolean",
+      "default": true
+    },
+    "team_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "title",
+    "start_time",
+    "end_time"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.team_id": "{{user.team_id}}"
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.team_id": "{{user.team_id}}"
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.team_id": "{{user.team_id}}"
+        }
+      ]
+    }
+  }
+}

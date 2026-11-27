@@ -1,0 +1,236 @@
+{
+  "name": "AITask",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "objective": {
+      "type": "string",
+      "description": "What this task aims to accomplish."
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "in_progress",
+        "awaiting_approval",
+        "approved",
+        "rejected",
+        "completed",
+        "failed",
+        "escalated"
+      ],
+      "default": "pending"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "urgent"
+      ],
+      "default": "medium"
+    },
+    "requesting_agent_id": {
+      "type": "string",
+      "description": "builtin_id of the AI that created this task."
+    },
+    "requesting_agent_name": {
+      "type": "string"
+    },
+    "assigned_agent_id": {
+      "type": "string",
+      "description": "builtin_id of the AI assigned to execute this task."
+    },
+    "assigned_agent_name": {
+      "type": "string"
+    },
+    "user_id": {
+      "type": "string",
+      "description": "The app user who initiated or owns this task."
+    },
+    "company": {
+      "type": "string"
+    },
+    "team_id": {
+      "type": "string"
+    },
+    "context": {
+      "type": "string",
+      "description": "Background information passed to the assigned AI."
+    },
+    "required_output": {
+      "type": "string",
+      "description": "What the requesting AI expects back."
+    },
+    "deadline": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "parent_task_id": {
+      "type": "string",
+      "description": "For subtasks within a larger workflow."
+    },
+    "workflow_id": {
+      "type": "string",
+      "description": "Groups related tasks into a single workflow."
+    },
+    "result": {
+      "type": "string",
+      "description": "The output produced by the assigned AI."
+    },
+    "result_type": {
+      "type": "string",
+      "enum": [
+        "text",
+        "json",
+        "file_url",
+        "email_draft",
+        "content_draft"
+      ],
+      "default": "text"
+    },
+    "feedback": {
+      "type": "string"
+    },
+    "approval_status": {
+      "type": "string",
+      "enum": [
+        "suggestion",
+        "draft",
+        "approved",
+        "authorized",
+        "autonomous"
+      ],
+      "default": "draft"
+    },
+    "approved_by": {
+      "type": "string"
+    },
+    "approved_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "log": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "agent_id": {
+            "type": "string"
+          },
+          "agent_name": {
+            "type": "string"
+          },
+          "action": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "default": []
+    },
+    "sub_tasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "assigned_agent_id": {
+            "type": "string"
+          },
+          "assigned_agent_name": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "result": {
+            "type": "string"
+          },
+          "order": {
+            "type": "number"
+          }
+        }
+      },
+      "default": []
+    }
+  },
+  "required": [
+    "title",
+    "status"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.user_id": "{{user.id}}"
+        },
+        {
+          "data.team_id": "{{user.team_id}}"
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.user_id": "{{user.id}}"
+        },
+        {
+          "data.team_id": "{{user.team_id}}"
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.user_id": "{{user.id}}"
+        },
+        {
+          "data.team_id": "{{user.team_id}}"
+        }
+      ]
+    }
+  }
+}

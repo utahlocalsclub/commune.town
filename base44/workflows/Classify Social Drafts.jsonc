@@ -1,0 +1,39 @@
+{
+  "name": "Classify Social Drafts",
+  "description": "Classifies every social PendingMessage on create and on edit. Medical drafts stay pending. Non-medical drafts may auto-post only for the owning account.",
+  "trigger": {
+    "condition": "${ (.trigger.data.channel // \"\") == \"social\" }",
+    "config": {
+      "trigger_type": "entity",
+      "entity_name": "PendingMessage",
+      "events": ["create", "update"]
+    }
+  },
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "classify_social_drafts",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "classify": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "socialDraft",
+            "args": {
+              "action": "sync",
+              "id": "${ .trigger.data.id }"
+            }
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Classify social draft",
+            "description": "Server classification. Does not trust the client flag."
+          }
+        }
+      }
+    ]
+  }
+}

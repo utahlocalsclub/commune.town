@@ -1,0 +1,41 @@
+{
+  "name": "Gmail Triage",
+  "trigger": {
+    "condition": "${ .trigger.data.has_new_messages == true }",
+    "config": {
+      "trigger_type": "connector",
+      "events": [
+        "mailbox"
+      ],
+      "integration_type": "gmail",
+      "resource_id": null
+    }
+  },
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "gmail_triage",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "triage": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "triageEmail",
+            "args": {
+              "data": "${ .trigger.data }"
+            }
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Triage new emails",
+            "description": "Classify, label, and surface important ones"
+          }
+        }
+      }
+    ]
+  },
+  "description": "When a new email arrives in Gmail, classify it (real vs newsletter), detect phone numbers and meeting requests, apply Commune.town/* Gmail labels, and surface important ones (meeting requests, new callback numbers, action-needed) as a Communication Hub notification + a Today task + a contact follow-up so nothing gets missed."
+}

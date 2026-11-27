@@ -1,0 +1,92 @@
+{
+  "name": "User",
+  "type": "object",
+  "properties": {
+    "role": {
+      "type": "string",
+      "enum": [
+        "user",
+        "team_member",
+        "team_captain",
+        "team_leader",
+        "admin"
+      ],
+      "default": "user"
+    },
+    "plan": {
+      "type": "string",
+      "enum": [
+        "free",
+        "starter",
+        "pro",
+        "unlimited",
+        "team"
+      ],
+      "default": "free"
+    },
+    "plan_expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "subscription_id": {
+      "type": "string"
+    },
+    "subscription_status": {
+      "type": "string",
+      "enum": [
+        "none",
+        "pending",
+        "active",
+        "canceled",
+        "expired"
+      ],
+      "default": "none"
+    },
+    "checkout_id": {
+      "type": "string"
+    },
+    "referral_code": {
+      "type": "string"
+    },
+    "referred_by": {
+      "type": "string"
+    },
+    "team_id": {
+      "type": "string"
+    },
+    "company_name": {
+      "type": "string"
+    },
+    "avatar_url": {
+      "type": "string"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "onboarded": {
+      "type": "boolean",
+      "default": false
+    },
+    "total_decks": {
+      "type": "number",
+      "default": 0
+    },
+    "total_leads": {
+      "type": "number",
+      "default": 0
+    },
+    "total_views": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "required": [
+    "plan_expires_at",
+    "referral_code",
+    "referred_by",
+    "team_id",
+    "company_name",
+    "avatar_url",
+    "phone"
+  ]
+}

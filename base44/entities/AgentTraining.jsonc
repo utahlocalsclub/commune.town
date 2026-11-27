@@ -1,0 +1,141 @@
+{
+  "name": "AgentTraining",
+  "type": "object",
+  "properties": {
+    "content": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "general",
+        "company",
+        "process",
+        "preference",
+        "script",
+        "sop",
+        "correction",
+        "approved_output",
+        "rejected_output"
+      ],
+      "default": "general"
+    },
+    "memory_level": {
+      "type": "string",
+      "enum": [
+        "global",
+        "company",
+        "team",
+        "user",
+        "ai",
+        "task"
+      ],
+      "default": "user",
+      "description": "Scope label. memory_level global used to be readable by every login. It is no longer. Training is visible to its creator, that record's team, or an admin. Restoring global training needs the owner's explicit approval."
+    },
+    "agent_id": {
+      "type": "string",
+      "description": "builtin_id of the AI this belongs to, or 'all' for global."
+    },
+    "source_type": {
+      "type": "string",
+      "enum": [
+        "text",
+        "document",
+        "url",
+        "video",
+        "example",
+        "sop",
+        "correction",
+        "feedback",
+        "learned"
+      ],
+      "default": "text"
+    },
+    "source_url": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string",
+      "description": "Short label for this knowledge item."
+    },
+    "version": {
+      "type": "number",
+      "default": 1
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    },
+    "learned_from_feedback": {
+      "type": "boolean",
+      "default": false,
+      "description": "True if this was extracted from user corrections/approvals."
+    },
+    "task_id": {
+      "type": "string",
+      "description": "For task-level memory."
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "team_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "content"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.team_id": "{{user.team_id}}"
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.team_id": "{{user.team_id}}"
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.team_id": "{{user.team_id}}"
+        }
+      ]
+    }
+  }
+}

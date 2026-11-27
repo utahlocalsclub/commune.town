@@ -1,0 +1,86 @@
+{
+  "name": "EmailRule",
+  "type": "object",
+  "properties": {
+    "email_address": {
+      "type": "string",
+      "description": "Sender email address this rule applies to (lowercase). Empty for folder-level rules like ignore_folder."
+    },
+    "rule_type": {
+      "type": "string",
+      "enum": [
+        "never_show",
+        "always_show_until_replied",
+        "folder",
+        "ignore_folder"
+      ],
+      "description": "never_show: emails from this sender never create activities or tasks. always_show_until_replied: always creates a task that stays until you reply. folder: maps a sender to a folder (email_address=sender, folder=name) so future emails auto-file there. ignore_folder: marks a folder as ignored \u2014 emails filed there are saved but never surface as activities/tasks or trigger automations/workflows."
+    },
+    "folder": {
+      "type": "string",
+      "description": "Folder name for 'folder' and 'ignore_folder' rules."
+    },
+    "label": {
+      "type": "string",
+      "description": "Friendly label for this rule."
+    },
+    "active": {
+      "type": "boolean",
+      "default": true
+    },
+    "team_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "rule_type"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.team_id": "{{user.team_id}}"
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.team_id": "{{user.team_id}}"
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.team_id": "{{user.team_id}}"
+        }
+      ]
+    }
+  }
+}

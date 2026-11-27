@@ -1,0 +1,57 @@
+{
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "daily_email_sweep",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "sweep": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "dailyEmailSweep"
+          },
+          "then": "cleanup_backlog",
+          "x-base44": {
+            "title": "Sweep inbox for unanswered emails",
+            "description": "Create reply tasks for un-answered emails"
+          }
+        }
+      },
+      {
+        "cleanup_backlog": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "emailTaskCleanup"
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Clear stale email tasks",
+            "description": "Complete replied, dismiss junk"
+          }
+        }
+      }
+    ]
+  },
+  "trigger": {
+    "condition": null,
+    "config": {
+      "trigger_type": "scheduled",
+      "events": [],
+      "schedule_mode": "recurring",
+      "cron_expression": "0 1 * * *",
+      "one_time_date": null,
+      "timezone": "America/New_York",
+      "interval_value": null,
+      "interval_unit": null,
+      "interval_anchor": null,
+      "ends_type": "never",
+      "ends_on_date": null,
+      "ends_after_count": null
+    }
+  },
+  "name": "Daily Email Sweep",
+  "description": "Every night at 1 AM, scan the inbox for emails the user has NOT replied to and create a 'Reply to email' task for each one \u2014 skipping anything already answered in Gmail, newsletters/automated senders (auto-added to the ignore list), and senders on the email rules list. Then clear the backlog: complete tasks already answered in Gmail and dismiss junk-sender tasks."
+}

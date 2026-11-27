@@ -1,0 +1,165 @@
+{
+  "name": "Activity",
+  "type": "object",
+  "properties": {
+    "type": {
+      "type": "string",
+      "enum": [
+        "call",
+        "email",
+        "meeting",
+        "whatsapp",
+        "google_voice",
+        "note",
+        "task",
+        "sms"
+      ],
+      "default": "call"
+    },
+    "subject": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "planned",
+        "completed",
+        "overdue",
+        "cancelled"
+      ],
+      "default": "completed"
+    },
+    "channel": {
+      "type": "string",
+      "enum": [
+        "",
+        "phone",
+        "google_voice",
+        "whatsapp",
+        "email",
+        "direct_message",
+        "telnyx"
+      ],
+      "default": "",
+      "description": "Which communication channel this activity was logged through. Enables workflow conditions to distinguish Phone vs Google Voice vs WhatsApp vs Telnyx."
+    },
+    "comm_action": {
+      "type": "string",
+      "enum": [
+        "",
+        "clicked",
+        "opened",
+        "initiated",
+        "completed",
+        "failed",
+        "received",
+        "replied"
+      ],
+      "default": "",
+      "description": "The verifiable action state of this communication event. Never fabricated \u2014 only what the integration can actually confirm."
+    },
+    "delivery_status": {
+      "type": "string",
+      "enum": [
+        "sent",
+        "failed",
+        "pending"
+      ],
+      "default": "sent",
+      "description": "Whether a communication (email/text) actually went through. 'failed' surfaces red badges + resend actions."
+    },
+    "error_message": {
+      "type": "string",
+      "description": "Failure reason for a delivery_status='failed' communication."
+    },
+    "due_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "contact_id": {
+      "type": "string"
+    },
+    "contact_name": {
+      "type": "string"
+    },
+    "lead_id": {
+      "type": "string"
+    },
+    "account_id": {
+      "type": "string"
+    },
+    "owner": {
+      "type": "string"
+    },
+    "duration_minutes": {
+      "type": "number"
+    },
+    "outcome": {
+      "type": "string"
+    },
+    "google_event_id": {
+      "type": "string"
+    },
+    "opportunity_id": {
+      "type": "string"
+    },
+    "team_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "type",
+    "subject"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.team_id": "{{user.team_id}}"
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.team_id": "{{user.team_id}}"
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.team_id": "{{user.team_id}}"
+        }
+      ]
+    }
+  }
+}

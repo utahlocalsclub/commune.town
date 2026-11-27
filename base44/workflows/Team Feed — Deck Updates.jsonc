@@ -1,0 +1,46 @@
+{
+  "name": "Team Feed \u2014 Deck Updates",
+  "description": "Logs deck creations and modifications to the centralized team activity feed.",
+  "trigger": {
+    "config": {
+      "trigger_type": "entity",
+      "entity_name": "Deck",
+      "events": [
+        "create",
+        "update"
+      ]
+    },
+    "condition": null
+  },
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "team_feed_deck_updates",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "log_deck": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "logTeamActivity",
+            "args": {
+              "entity_type": "Deck",
+              "entity_id": "${ .trigger.data.id }",
+              "entity_name": "${ .trigger.data.title // \"\" }",
+              "action": "${ if .trigger.old_data == null then \"created\" else \"updated\" end }",
+              "team_id": "${ .trigger.data.team_id }",
+              "user_id": "${ .trigger.data.created_by_id }"
+            }
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Log deck change to team feed",
+            "description": "Feed entry with throttling"
+          }
+        }
+      }
+    ]
+  }
+}

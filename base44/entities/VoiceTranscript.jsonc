@@ -1,0 +1,78 @@
+{
+  "name": "VoiceTranscript",
+  "type": "object",
+  "properties": {
+    "session_id": {
+      "type": "string",
+      "description": "Mic session token the voice call ran under."
+    },
+    "agent_id": {
+      "type": "string",
+      "description": "Primary AI on the call."
+    },
+    "agent_name": {
+      "type": "string"
+    },
+    "channel": {
+      "type": "string",
+      "enum": [
+        "voice",
+        "chat"
+      ],
+      "default": "voice"
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "ended_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "message_count": {
+      "type": "number",
+      "default": 0
+    },
+    "transcript": {
+      "type": "array",
+      "default": [],
+      "description": "The word-for-word conversation \u2014 everything the user said and every AI response \u2014 in order. Searched by keyword/date so the user can recall anything from past conversations.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "user",
+              "assistant"
+            ]
+          },
+          "text": {
+            "type": "string"
+          },
+          "agent": {
+            "type": "string",
+            "description": "Which AI spoke this line (assistant entries)."
+          },
+          "ts": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    }
+  },
+  "required": [],
+  "rls": {
+    "create": null,
+    "read": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}

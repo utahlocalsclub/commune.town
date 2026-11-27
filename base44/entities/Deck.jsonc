@@ -1,0 +1,176 @@
+{
+  "name": "Deck",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "active",
+        "archived"
+      ],
+      "default": "draft"
+    },
+    "thumbnail_url": {
+      "type": "string"
+    },
+    "share_url": {
+      "type": "string"
+    },
+    "share_token": {
+      "type": "string",
+      "description": "Secret token for the public /view link. The deck id is not a share link."
+    },
+    "lead_magnet_title": {
+      "type": "string"
+    },
+    "lead_magnet_description": {
+      "type": "string"
+    },
+    "lead_magnet_file_url": {
+      "type": "string"
+    },
+    "cta_text": {
+      "type": "string",
+      "default": "Get Started"
+    },
+    "cta_url": {
+      "type": "string"
+    },
+    "brand_color": {
+      "type": "string",
+      "default": "#0ea5e9"
+    },
+    "logo_url": {
+      "type": "string"
+    },
+    "collect_lead_info": {
+      "type": "boolean",
+      "default": true
+    },
+    "require_name": {
+      "type": "boolean",
+      "default": true
+    },
+    "require_email": {
+      "type": "boolean",
+      "default": true
+    },
+    "require_phone": {
+      "type": "boolean",
+      "default": false
+    },
+    "utm_source": {
+      "type": "string"
+    },
+    "utm_medium": {
+      "type": "string"
+    },
+    "utm_campaign": {
+      "type": "string"
+    },
+    "total_views": {
+      "type": "number",
+      "default": 0
+    },
+    "total_shares": {
+      "type": "number",
+      "default": 0
+    },
+    "total_leads": {
+      "type": "number",
+      "default": 0
+    },
+    "avg_time_spent": {
+      "type": "number",
+      "default": 0
+    },
+    "completion_rate": {
+      "type": "number",
+      "default": 0
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "team_id": {
+      "type": "string"
+    },
+    "shared_with_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "User IDs granted access besides the creator. Public /view and /s links do not use this field; they go through the publicShare function."
+    }
+  },
+  "required": [
+    "title"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.shared_with_ids": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.team_id": "{{user.team_id}}"
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.shared_with_ids": "{{user.id}}"
+        },
+        {
+          "data.team_id": "{{user.team_id}}"
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.shared_with_ids": "{{user.id}}"
+        },
+        {
+          "data.team_id": "{{user.team_id}}"
+        }
+      ]
+    }
+  }
+}

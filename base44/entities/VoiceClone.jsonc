@@ -1,0 +1,96 @@
+{
+  "name": "VoiceClone",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Friendly name of this saved voice."
+    },
+    "voice_id": {
+      "type": "string",
+      "description": "WaveSpeed voice ID \u2014 a cloned voice ID or a Minimax built-in voice ID."
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "minimax_clone",
+        "minimax_builtin"
+      ],
+      "default": "minimax_clone",
+      "description": "minimax_clone: created with the Voice Studio (needs weekly keep-alive). minimax_builtin: one of the 17 Minimax system voices (never expires)."
+    },
+    "model": {
+      "type": "string",
+      "default": "minimax/speech-2.6-turbo",
+      "description": "WaveSpeed speech model this voice uses."
+    },
+    "preview_url": {
+      "type": "string",
+      "description": "Audio preview URL from when the clone was created."
+    },
+    "sample_audio_url": {
+      "type": "string",
+      "description": "The reference audio clip the voice was cloned from."
+    },
+    "notes": {
+      "type": "string"
+    },
+    "last_kept_alive": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Last time the weekly keep-alive marked this clone as used so WaveSpeed doesn't delete it."
+    },
+    "active": {
+      "type": "boolean",
+      "default": true
+    },
+    "is_master": {
+      "type": "boolean",
+      "default": false,
+      "description": "Previously, master voices were shown to every login. They are now private to the creator (and an admin). Turning platform-wide master voices back on needs the owner's explicit approval."
+    }
+  },
+  "required": [
+    "name",
+    "voice_id"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

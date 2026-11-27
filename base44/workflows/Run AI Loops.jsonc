@@ -1,0 +1,44 @@
+{
+  "name": "Run AI Loops",
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "run_ai_loops",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "run_due_loops": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "runDueAILoops"
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Run due AI Loops",
+            "description": "Hourly check"
+          }
+        }
+      }
+    ]
+  },
+  "trigger": {
+    "condition": null,
+    "config": {
+      "trigger_type": "scheduled",
+      "events": [],
+      "schedule_mode": "recurring",
+      "cron_expression": "0 * * * *",
+      "one_time_date": null,
+      "timezone": "UTC",
+      "interval_value": null,
+      "interval_unit": null,
+      "interval_anchor": null,
+      "ends_type": "never",
+      "ends_on_date": null,
+      "ends_after_count": null
+    }
+  },
+  "description": "Every hour, runs any AI Loop whose scheduled time has come: the chained AIs review results, learn from past runs and feedback, and propose (or, for autonomous loops, apply) next steps."
+}

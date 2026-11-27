@@ -1,0 +1,44 @@
+{
+  "trigger": {
+    "condition": null,
+    "config": {
+      "trigger_type": "scheduled",
+      "events": [],
+      "schedule_mode": "recurring",
+      "cron_expression": "0 6 * * *",
+      "one_time_date": null,
+      "timezone": "America/New_York",
+      "interval_value": null,
+      "interval_unit": null,
+      "interval_anchor": null,
+      "ends_type": "never",
+      "ends_on_date": null,
+      "ends_after_count": null
+    }
+  },
+  "name": "Email Bounce Check",
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "email_bounce_check",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "sweep_bounces": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "emailBounceSweep"
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Find bounced emails",
+            "description": "Block bad addresses, stop workflows, add tasks"
+          }
+        }
+      }
+    ]
+  },
+  "description": "Once a day, look in Gmail for emails that bounced as undeliverable. The contact's bad address is blocked, their workflows stop, and a 'Find correct email' task is added for the next day."
+}

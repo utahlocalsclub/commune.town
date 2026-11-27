@@ -1,0 +1,156 @@
+{
+  "name": "EmailTriage",
+  "type": "object",
+  "properties": {
+    "message_id": {
+      "type": "string",
+      "description": "Gmail message id."
+    },
+    "thread_id": {
+      "type": "string"
+    },
+    "from_email": {
+      "type": "string"
+    },
+    "from_name": {
+      "type": "string"
+    },
+    "to_email": {
+      "type": "string"
+    },
+    "subject": {
+      "type": "string"
+    },
+    "snippet": {
+      "type": "string",
+      "description": "First ~400 chars of plain text body."
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "real",
+        "newsletter",
+        "promo",
+        "notification",
+        "unknown"
+      ],
+      "default": "unknown"
+    },
+    "is_important": {
+      "type": "boolean",
+      "default": false
+    },
+    "meeting_request": {
+      "type": "boolean",
+      "default": false
+    },
+    "action_needed": {
+      "type": "boolean",
+      "default": false
+    },
+    "urgency": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "default": "low"
+    },
+    "detected_phones": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "ai_summary": {
+      "type": "string"
+    },
+    "recommendation": {
+      "type": "string",
+      "description": "What the AI suggests doing (e.g. 'Call back the new number')."
+    },
+    "contact_id": {
+      "type": "string"
+    },
+    "contact_name": {
+      "type": "string"
+    },
+    "received_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "label_applied": {
+      "type": "string"
+    },
+    "user_corrected": {
+      "type": "boolean",
+      "default": false
+    },
+    "user_category": {
+      "type": "string",
+      "description": "User's manual correction (for learning)."
+    },
+    "handled": {
+      "type": "boolean",
+      "default": false
+    },
+    "team_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "message_id",
+    "from_email",
+    "category"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.team_id": "{{user.team_id}}"
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.team_id": "{{user.team_id}}"
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.team_id": "{{user.team_id}}"
+        }
+      ]
+    }
+  }
+}

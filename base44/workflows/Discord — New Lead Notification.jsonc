@@ -1,0 +1,59 @@
+{
+  "trigger": {
+    "condition": null,
+    "config": {
+      "trigger_type": "entity",
+      "events": [
+        "create"
+      ],
+      "entity_name": "Contact"
+    }
+  },
+  "name": "Discord \u2014 New Lead Notification",
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "discord_new_lead",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "notify": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "discordNotify",
+            "args": {
+              "channel_key": "crm_leads",
+              "title": "\ud83c\udd95 New lead: ${ .trigger.data.name }",
+              "description": "${ .trigger.data.company // \"\" }",
+              "color": 3447003,
+              "fields": [
+                {
+                  "name": "Phone",
+                  "value": "${ .trigger.data.phone // \"\u2014\" }"
+                },
+                {
+                  "name": "Phase",
+                  "value": "${ .trigger.data.pipeline_phase // \"New\" }"
+                },
+                {
+                  "name": "Source",
+                  "value": "${ .trigger.data.source // \"\u2014\" }"
+                }
+              ],
+              "team_id": "${ .trigger.data.team_id }",
+              "user_id": "${ .trigger.data.created_by_id }"
+            }
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Post to Discord #crm-leads",
+            "description": "New Contact created"
+          }
+        }
+      }
+    ]
+  },
+  "description": "Posts a Discord embed to the CRM Leads channel whenever a new Contact is created."
+}

@@ -1,0 +1,113 @@
+{
+  "name": "AmbientNote",
+  "type": "object",
+  "properties": {
+    "date": {
+      "type": "string",
+      "description": "Local calendar day this note covers (YYYY-MM-DD). One record per user per day."
+    },
+    "phrases": {
+      "type": "array",
+      "default": [],
+      "description": "Raw phrases Scribe (the restricted passive listener) overheard today, in order \u2014 the day's transcript.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "ts": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "string",
+      "description": "Scribe's compiled summary of the day so far."
+    },
+    "key_points": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "string"
+      }
+    },
+    "action_items": {
+      "type": "array",
+      "default": [],
+      "description": "Things the user said they'd do.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "promises": {
+      "type": "array",
+      "default": [],
+      "description": "Commitments made out loud to specific people, with any dates/times mentioned.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "recording",
+        "compiled"
+      ],
+      "default": "recording"
+    },
+    "include_in_briefing": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether the 7 AM daily briefing may include this day's notes (user toggle in Settings)."
+    },
+    "last_compiled": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "date"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

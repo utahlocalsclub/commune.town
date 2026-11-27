@@ -1,0 +1,186 @@
+{
+  "name": "LandingPage",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Internal page name (shown in your Landing Pages list)."
+    },
+    "slug": {
+      "type": "string",
+      "description": "Public URL key \u2014 the page lives at /lp/<slug> (and /u/<username>/<slug>) once published."
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "published"
+      ],
+      "default": "draft"
+    },
+    "business_name": {
+      "type": "string"
+    },
+    "tagline": {
+      "type": "string"
+    },
+    "logo_url": {
+      "type": "string"
+    },
+    "theme_color": {
+      "type": "string",
+      "default": "#0ea5e9",
+      "description": "Accent color (hex) used across the public page."
+    },
+    "title": {
+      "type": "string",
+      "description": "SEO page title."
+    },
+    "meta_description": {
+      "type": "string",
+      "description": "SEO meta description."
+    },
+    "keywords": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "shared_with_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "User IDs this record was sent to as a COPY (Send to Team). Recipients can view and edit their copy; the sender keeps their original \u2014 the two never sync."
+    },
+    "sections": {
+      "type": "array",
+      "default": [],
+      "description": "Ordered page sections rendered top to bottom on the public page.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "hero",
+              "text",
+              "features",
+              "gallery",
+              "deck",
+              "testimonials",
+              "lead_form",
+              "cta"
+            ]
+          },
+          "data": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "type"
+        ]
+      }
+    },
+    "deck_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "Slide decks this page promotes."
+    },
+    "views_count": {
+      "type": "number",
+      "default": 0
+    },
+    "leads_count": {
+      "type": "number",
+      "default": 0
+    },
+    "source_text": {
+      "type": "string",
+      "description": "Raw pasted text the AI used to build this page."
+    },
+    "published_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "team_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.shared_with_ids": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.team_id": "{{user.team_id}}"
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.shared_with_ids": {
+            "$in": [
+              "{{user.id}}"
+            ]
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.shared_with_ids": "{{user.id}}"
+        },
+        {
+          "data.team_id": "{{user.team_id}}"
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.shared_with_ids": "{{user.id}}"
+        },
+        {
+          "data.team_id": "{{user.team_id}}"
+        }
+      ]
+    }
+  }
+}

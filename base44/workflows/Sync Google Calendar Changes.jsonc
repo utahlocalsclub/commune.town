@@ -1,0 +1,44 @@
+{
+  "description": "Every 15 minutes, pulls Google Calendar events + Google Tasks and applies any edits made directly in Google back to the website's CalendarEvent / TodoItem records (title, date, time, status, deletions) so reporting stays consistent across both platforms.",
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "sync_google_calendar_changes",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "sync_changes": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "syncGoogleCalendar"
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Sync Google Calendar changes to website",
+            "description": "Every 15 minutes"
+          }
+        }
+      }
+    ]
+  },
+  "name": "Sync Google Calendar Changes",
+  "trigger": {
+    "condition": null,
+    "config": {
+      "trigger_type": "scheduled",
+      "events": [],
+      "schedule_mode": "recurring",
+      "cron_expression": "*/15 * * * *",
+      "one_time_date": null,
+      "timezone": "America/New_York",
+      "interval_value": null,
+      "interval_unit": null,
+      "interval_anchor": null,
+      "ends_type": "never",
+      "ends_on_date": null,
+      "ends_after_count": null
+    }
+  }
+}

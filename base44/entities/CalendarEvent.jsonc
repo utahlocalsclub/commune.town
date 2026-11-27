@@ -1,0 +1,179 @@
+{
+  "name": "CalendarEvent",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "Appointment",
+        "Call",
+        "Meeting",
+        "Task",
+        "Reminder",
+        "Demo"
+      ],
+      "default": "Meeting"
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "time": {
+      "type": "string"
+    },
+    "duration_minutes": {
+      "type": "number",
+      "default": 60
+    },
+    "description": {
+      "type": "string"
+    },
+    "contact_id": {
+      "type": "string"
+    },
+    "lead_id": {
+      "type": "string"
+    },
+    "account_id": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "scheduled",
+        "completed",
+        "cancelled"
+      ],
+      "default": "scheduled"
+    },
+    "location": {
+      "type": "string"
+    },
+    "google_event_id": {
+      "type": "string"
+    },
+    "outcome": {
+      "type": "string",
+      "enum": [
+        "completed",
+        "rescheduled",
+        "no_show",
+        "other"
+      ]
+    },
+    "outcome_notes": {
+      "type": "string"
+    },
+    "objection_type": {
+      "type": "string",
+      "enum": [
+        "",
+        "thinking",
+        "price",
+        "timing",
+        "competitor",
+        "no_need",
+        "no_authority",
+        "no_trust",
+        "no_budget",
+        "product_fit",
+        "second_meeting",
+        "reschedule",
+        "signed_up",
+        "custom",
+        "other"
+      ],
+      "default": "",
+      "description": "Structured objection/outcome reason captured when a meeting/task completes \u2014 enables reporting on why deals stall AND on positive next steps (second meeting, reschedule, signed up). 'custom' = user-defined objection, the label lives in objection_notes."
+    },
+    "objection_notes": {
+      "type": "string",
+      "description": "Free-text details about the objection or outcome."
+    },
+    "calendar_color": {
+      "type": "string",
+      "description": "Google Calendar colorId (1-11) applied when a meeting is completed / no-show / rebooked, so the outcome is color-coded on both Google Calendar and the site calendar."
+    },
+    "opportunity_id": {
+      "type": "string"
+    },
+    "team_id": {
+      "type": "string"
+    },
+    "traveled": {
+      "type": "boolean",
+      "default": false
+    },
+    "miles": {
+      "type": "number",
+      "description": "Estimated driving miles from the user's home address to the meeting location, recorded when a traveled meeting is completed."
+    },
+    "reschedule_reason": {
+      "type": "string"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "default": "medium"
+    }
+  },
+  "required": [
+    "title",
+    "date"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.team_id": "{{user.team_id}}"
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.team_id": "{{user.team_id}}"
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.team_id": "{{user.team_id}}"
+        }
+      ]
+    }
+  }
+}

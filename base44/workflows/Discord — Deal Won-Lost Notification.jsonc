@@ -1,0 +1,108 @@
+{
+  "name": "Discord \u2014 Deal Won/Lost Notification",
+  "description": "Posts a Discord embed to the Sales Activity channel whenever an Opportunity is moved to Won or Lost.",
+  "trigger": {
+    "config": {
+      "trigger_type": "entity",
+      "entity_name": "Opportunity",
+      "events": [
+        "update"
+      ]
+    },
+    "condition": "${ (.trigger.data.status == \"won\" or .trigger.data.status == \"lost\") and .trigger.old_data.status != .trigger.data.status }"
+  },
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "discord_deal_stage",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "check_stage": {
+          "switch": [
+            {
+              "when": "${ .trigger.data.status == \"won\" }",
+              "then": "notify_won"
+            },
+            {
+              "when": "${ .trigger.data.status == \"lost\" }",
+              "then": "notify_lost"
+            },
+            {
+              "when": "${ true }",
+              "then": "end"
+            }
+          ],
+          "x-base44": {
+            "title": "Check deal stage",
+            "description": "Won / Lost / skip"
+          }
+        }
+      },
+      {
+        "notify_won": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "discordNotify",
+            "args": {
+              "channel_key": "sales_activity",
+              "title": "\ud83c\udf89 Deal won: ${ .trigger.data.name }",
+              "description": "${ .trigger.data.contact_name // \"\" }",
+              "color": 11062977,
+              "fields": [
+                {
+                  "name": "Revenue",
+                  "value": "${ (.trigger.data.expected_revenue // 0) | tostring }"
+                },
+                {
+                  "name": "Assigned",
+                  "value": "${ .trigger.data.assigned_to // \"\u2014\" }"
+                }
+              ],
+              "team_id": "${ .trigger.data.team_id }",
+              "user_id": "${ .trigger.data.created_by_id }"
+            }
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Post to Discord #sales-activity",
+            "description": "Deal won"
+          }
+        }
+      },
+      {
+        "notify_lost": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "discordNotify",
+            "args": {
+              "channel_key": "sales_activity",
+              "title": "\u274c Deal lost: ${ .trigger.data.name }",
+              "description": "${ .trigger.data.contact_name // \"\" }",
+              "color": 15651076,
+              "fields": [
+                {
+                  "name": "Revenue",
+                  "value": "${ (.trigger.data.expected_revenue // 0) | tostring }"
+                },
+                {
+                  "name": "Assigned",
+                  "value": "${ .trigger.data.assigned_to // \"\u2014\" }"
+                }
+              ],
+              "team_id": "${ .trigger.data.team_id }",
+              "user_id": "${ .trigger.data.created_by_id }"
+            }
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Post to Discord #sales-activity",
+            "description": "Deal lost"
+          }
+        }
+      }
+    ]
+  }
+}

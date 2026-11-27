@@ -1,0 +1,488 @@
+{
+  "name": "CustomAgent",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "instructions": {
+      "type": "string"
+    },
+    "personality": {
+      "type": "string"
+    },
+    "headshot_url": {
+      "type": "string"
+    },
+    "profile_video_url": {
+      "type": "string"
+    },
+    "profile_media_type": {
+      "type": "string",
+      "enum": [
+        "image",
+        "video",
+        "gif"
+      ],
+      "default": "image"
+    },
+    "profile_media": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "image",
+              "video",
+              "gif"
+            ]
+          }
+        }
+      },
+      "default": []
+    },
+    "voice": {
+      "type": "string",
+      "enum": [
+        "river",
+        "honey",
+        "sunny",
+        "storm",
+        "spark"
+      ],
+      "default": "river"
+    },
+    "custom_voice_id": {
+      "type": "string",
+      "description": "WaveSpeed voice clone ID \u2014 when set, voice chat speaks with this cloned voice instead of the built-in voice."
+    },
+    "voice_clone_model": {
+      "type": "string",
+      "default": "minimax/speech-2.6-turbo",
+      "description": "WaveSpeed TTS model used with custom_voice_id."
+    },
+    "color": {
+      "type": "string"
+    },
+    "training_file_urls": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "shared_file_urls": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "shared_media": {
+      "type": "array",
+      "default": [],
+      "description": "This AI's pre-recorded MEDIA LIBRARY (separate from training files): books, podcasts, and vlogs recorded with the AI's own voice. Each entry has a name, description, and spoken keywords so 'read me that book' or 'play that podcast about nature' finds and plays it during a voice call.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string",
+            "description": "Title of the recording."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "audio",
+              "video"
+            ]
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": [],
+            "description": "Spoken phrases/keywords that trigger this recording, e.g. 'read me that book', 'nature', 'human mind'."
+          },
+          "description": {
+            "type": "string",
+            "description": "What it's about \u2014 also searched by voice."
+          }
+        }
+      }
+    },
+    "training_text": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "sales",
+        "support",
+        "admin",
+        "content",
+        "general"
+      ],
+      "default": "general"
+    },
+    "access_level": {
+      "type": "string",
+      "enum": [
+        "just_me",
+        "specific_users",
+        "all_members",
+        "admins_only"
+      ],
+      "default": "all_members",
+      "description": "just_me = private to its creator. specific_users = creator + the users listed in allowed_user_ids. admins_only = admins only. all_members = everyone (further narrowed by allowed_plans / allowed_team_ids / allowed_user_ids)."
+    },
+    "allowed_user_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "Specific user IDs granted access when access_level = specific_users. Admins always have access."
+    },
+    "allowed_plans": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "free",
+          "starter",
+          "pro",
+          "unlimited",
+          "team"
+        ]
+      },
+      "default": [],
+      "description": "Plans this AI is locked to. Empty = available on every plan. Admins always have access."
+    },
+    "allowed_team_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "Teams this AI is locked to. Empty = available to everyone. Admins always have access."
+    },
+    "permissions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "website_access",
+          "read_files",
+          "send_messages",
+          "write_emails",
+          "start_automations",
+          "create_content",
+          "manage_calendar",
+          "access_crm",
+          "delegate_tasks",
+          "approve_workflows",
+          "manage_ai_employees",
+          "access_analytics",
+          "manage_api_connections",
+          "access_financials"
+        ]
+      },
+      "default": [
+        "website_access",
+        "read_files"
+      ]
+    },
+    "active": {
+      "type": "boolean",
+      "default": true,
+      "description": "Only you (and admins) can see and use an inactive AI \u2014 admins build and test privately, then flip this on (with 'Standard for all users') to go live for everyone."
+    },
+    "away": {
+      "type": "boolean",
+      "default": false,
+      "description": "Out of office. While away the AI stays listed, but anyone who tries to chat or call gets its away message (text + optional video/audio) and can leave a message for when it's back."
+    },
+    "away_message": {
+      "type": "string",
+      "description": "What the AI says when someone reaches it while away."
+    },
+    "away_media_url": {
+      "type": "string",
+      "description": "Optional away video or audio played when someone calls while away."
+    },
+    "away_media_type": {
+      "type": "string",
+      "enum": [
+        "audio",
+        "video"
+      ]
+    },
+    "in_hub": {
+      "type": "boolean",
+      "default": true
+    },
+    "is_builtin": {
+      "type": "boolean",
+      "default": false
+    },
+    "is_master": {
+      "type": "boolean",
+      "default": false,
+      "description": "Master agents used to appear for every login. They are now visible only to the creator, users listed in allowed_user_ids, members of the agent's team, or an admin. Restoring platform-wide master agents needs the owner's explicit approval."
+    },
+    "builtin_id": {
+      "type": "string",
+      "description": "Unique slug for built-in AI roles (e.g. 'naomi', 'clippy')."
+    },
+    "use_count": {
+      "type": "number",
+      "default": 0
+    },
+    "owner_email": {
+      "type": "string"
+    },
+    "job_title": {
+      "type": "string",
+      "description": "Formal job title (e.g. 'Chief Strategy Officer')."
+    },
+    "mission": {
+      "type": "string",
+      "description": "One-sentence mission statement."
+    },
+    "responsibilities": {
+      "type": "string",
+      "description": "Detailed list of responsibilities."
+    },
+    "knowledge_areas": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "department": {
+      "type": "string",
+      "enum": [
+        "executive",
+        "sales",
+        "marketing",
+        "creative",
+        "finance",
+        "operations",
+        "technology",
+        "community",
+        "admin",
+        "training",
+        "general"
+      ],
+      "default": "general"
+    },
+    "org_level": {
+      "type": "string",
+      "enum": [
+        "owner",
+        "executive",
+        "specialist",
+        "coordinator"
+      ],
+      "default": "specialist"
+    },
+    "autonomy_level": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 5,
+      "default": 2,
+      "description": "1=Consultative, 2=Drafting (default), 3=Approval Required, 4=Limited Autonomy, 5=Autonomous. Each user sets this per AI on their own copy of the agent."
+    },
+    "reporting_to": {
+      "type": "string",
+      "description": "builtin_id of the AI this employee reports to."
+    },
+    "collaborates_with": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "builtin_ids of AIs this one collaborates with."
+    },
+    "connected_tools": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "Connector types this AI can use (e.g. 'gmail', 'googlecalendar')."
+    },
+    "connected_apis": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "Backend function names this AI can invoke."
+    },
+    "allowed_pages": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "kpis": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "target": {
+            "type": "number"
+          },
+          "current": {
+            "type": "number"
+          },
+          "unit": {
+            "type": "string"
+          }
+        }
+      },
+      "default": []
+    },
+    "tasks_completed": {
+      "type": "number",
+      "default": 0
+    },
+    "tasks_failed": {
+      "type": "number",
+      "default": 0
+    },
+    "tasks_escalated": {
+      "type": "number",
+      "default": 0
+    },
+    "approval_rate": {
+      "type": "number",
+      "default": 0
+    },
+    "revision_rate": {
+      "type": "number",
+      "default": 0
+    },
+    "last_activity": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "last_training": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "quiet_hours_start": {
+      "type": "string",
+      "description": "HH:MM 24h"
+    },
+    "quiet_hours_end": {
+      "type": "string",
+      "description": "HH:MM 24h"
+    },
+    "notify_on_complete": {
+      "type": "boolean",
+      "default": true
+    },
+    "notify_on_approval": {
+      "type": "boolean",
+      "default": true
+    },
+    "notify_on_error": {
+      "type": "boolean",
+      "default": true
+    },
+    "notify_on_opportunity": {
+      "type": "boolean",
+      "default": false
+    },
+    "default_enabled": {
+      "type": "boolean",
+      "default": false
+    },
+    "sort_order": {
+      "type": "number",
+      "default": 0
+    },
+    "team_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "instructions"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.allowed_user_ids": "{{user.id}}"
+        },
+        {
+          "data.team_id": "{{user.team_id}}"
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.allowed_user_ids": "{{user.id}}"
+        },
+        {
+          "data.team_id": "{{user.team_id}}"
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.allowed_user_ids": "{{user.id}}"
+        },
+        {
+          "data.team_id": "{{user.team_id}}"
+        }
+      ]
+    }
+  }
+}

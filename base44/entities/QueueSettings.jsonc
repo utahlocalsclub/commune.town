@@ -1,0 +1,60 @@
+{
+  "name": "QueueSettings",
+  "type": "object",
+  "properties": {
+    "process_every_minutes": {
+      "type": "number",
+      "default": 5,
+      "description": "How often the workflow queue is checked and due emails are released. The scheduled workflow ticks every 5 minutes; this can slow it down (5 = as fast as it can run)."
+    },
+    "last_run_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Written by the processor each time it actually runs."
+    },
+    "last_run_summary": {
+      "type": "string",
+      "description": "Short result of the last run, e.g. '3 released \u00b7 3 sent'."
+    }
+  },
+  "required": [],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {},
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "created_by_id": "{{user.id}}"
+        }
+      ]
+    }
+  }
+}

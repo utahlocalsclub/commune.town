@@ -1,0 +1,402 @@
+{
+  "name": "Automation",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "trigger": {
+      "type": "string",
+      "enum": [
+        "deck_viewed",
+        "deck_completed",
+        "lead_captured",
+        "form_submitted",
+        "manual",
+        "pipeline_stage_change",
+        "new_contact",
+        "meeting_completed",
+        "task_completed",
+        "call_no_answer",
+        "call_voicemail",
+        "call_spoke_to",
+        "call_made",
+        "schedule"
+      ],
+      "default": "manual"
+    },
+    "trigger_config": {
+      "type": "object",
+      "properties": {
+        "pipeline_stage": {
+          "type": "string"
+        },
+        "schedule_cron": {
+          "type": "string"
+        },
+        "deck_id": {
+          "type": "string"
+        }
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "paused"
+      ],
+      "default": "paused"
+    },
+    "review_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "rejected"
+      ],
+      "default": "approved"
+    },
+    "auto_send": {
+      "type": "boolean",
+      "default": false,
+      "description": "When false (default) every email/text/social/ad this automation generates is held in the Today review queue for manual approval + editing. When true, messages send immediately with no review."
+    },
+    "reply_behavior": {
+      "type": "string",
+      "enum": [
+        "stop_and_review",
+        "stop_silently",
+        "continue",
+        "notify_only"
+      ],
+      "default": "stop_and_review",
+      "description": "What happens when a contact replies to an automation email. stop_and_review (default): stops the workflow and creates an activity. stop_silently: stops without activity. continue: keeps running. notify_only: creates activity but doesn't stop."
+    },
+    "stop_conditions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "lost",
+          "not_interested",
+          "not_good_fit",
+          "do_not_call"
+        ]
+      },
+      "default": [
+        "lost",
+        "not_interested",
+        "not_good_fit"
+      ],
+      "description": "Conditions that halt the workflow before each step. E.g. if 'lost' is included, the workflow stops when the contact is moved to Lost phase."
+    },
+    "shared_with_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "User IDs this record was sent to as a COPY (Send to Team). Recipients can view and edit their copy; the sender keeps their original \u2014 the two never sync."
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "email",
+              "wait",
+              "if_then",
+              "tag",
+              "internal",
+              "review_request",
+              "ai",
+              "calendar_event",
+              "task",
+              "ai_reply"
+            ]
+          },
+          "template_id": {
+            "type": "string"
+          },
+          "template_name": {
+            "type": "string"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          },
+          "delay_hours": {
+            "type": "number"
+          },
+          "delay_label": {
+            "type": "string"
+          },
+          "condition": {
+            "type": "string"
+          },
+          "condition_type": {
+            "type": "string"
+          },
+          "condition_value": {
+            "type": "string"
+          },
+          "then_action": {
+            "type": "string"
+          },
+          "then_template_id": {
+            "type": "string"
+          },
+          "then_tag": {
+            "type": "string"
+          },
+          "then_wait_hours": {
+            "type": "number"
+          },
+          "then_note": {
+            "type": "string"
+          },
+          "then_subject": {
+            "type": "string"
+          },
+          "then_body": {
+            "type": "string"
+          },
+          "then_append_signature": {
+            "type": "boolean"
+          },
+          "tag_name": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "listing_id": {
+            "type": "string"
+          },
+          "listing_name": {
+            "type": "string"
+          },
+          "platform": {
+            "type": "string"
+          },
+          "method": {
+            "type": "string"
+          },
+          "ai_prompt": {
+            "type": "string",
+            "description": "For 'ai' step type: instructions for the AI on what to generate or analyze."
+          },
+          "ai_action": {
+            "type": "string",
+            "enum": [
+              "generate_email",
+              "generate_note"
+            ],
+            "default": "generate_email"
+          },
+          "calendar_title": {
+            "type": "string",
+            "description": "For 'calendar_event' step: title of the event/task to create."
+          },
+          "calendar_type": {
+            "type": "string",
+            "enum": [
+              "Task",
+              "Meeting",
+              "Reminder",
+              "Call"
+            ],
+            "default": "Task"
+          },
+          "calendar_offset_hours": {
+            "type": "number",
+            "default": 24,
+            "description": "For 'calendar_event' step: how many hours from now to schedule the event."
+          },
+          "calendar_duration": {
+            "type": "number",
+            "default": 30
+          },
+          "calendar_note": {
+            "type": "string"
+          },
+          "task_title": {
+            "type": "string",
+            "description": "For 'task' step: title of the task to create."
+          },
+          "task_due_hours": {
+            "type": "number",
+            "default": 24,
+            "description": "For 'task' step: hours from now the task is due."
+          },
+          "task_priority": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "default": "medium"
+          },
+          "task_note": {
+            "type": "string"
+          },
+          "ai_reply_prompt": {
+            "type": "string",
+            "description": "For 'ai_reply' step: instructions for the AI on how to draft the reply."
+          },
+          "ai_reply_action": {
+            "type": "string",
+            "enum": [
+              "draft_reply",
+              "rank_lead",
+              "both"
+            ],
+            "default": "both",
+            "description": "draft_reply: AI drafts a reply email for manual approval. rank_lead: AI ranks the lead's importance. both: does both."
+          },
+          "next_ids": {
+            "type": "array",
+            "description": "IDs of the steps this step connects to (outgoing edges of the workflow graph).",
+            "items": {
+              "type": "string"
+            },
+            "default": []
+          },
+          "pos": {
+            "type": "object",
+            "description": "Canvas position of this card (presentation only; does not affect execution).",
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      },
+      "default": []
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "website",
+        "crm",
+        "publication",
+        "scheduled",
+        "custom"
+      ],
+      "default": "custom"
+    },
+    "deck_id": {
+      "type": "string"
+    },
+    "enrolled_count": {
+      "type": "number",
+      "default": 0
+    },
+    "completed_count": {
+      "type": "number",
+      "default": 0
+    },
+    "usage_count": {
+      "type": "number",
+      "default": 0,
+      "description": "Total number of times this workflow has been used (enrollments + manual runs)."
+    },
+    "last_used_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When this workflow was last used."
+    },
+    "last_used_by": {
+      "type": "string",
+      "description": "Email of the user who last used this workflow."
+    },
+    "last_sent": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "team_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "trigger"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.shared_with_ids": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.team_id": "{{user.team_id}}"
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.shared_with_ids": {
+            "$in": [
+              "{{user.id}}"
+            ]
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.shared_with_ids": "{{user.id}}"
+        },
+        {
+          "data.team_id": "{{user.team_id}}"
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.shared_with_ids": "{{user.id}}"
+        },
+        {
+          "data.team_id": "{{user.team_id}}"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "SocialDraftConfirm",
+  "type": "object",
+  "description": "Short-lived confirm nonce for the Today page. Issued only to an in-app human session. Clients cannot create or update these rows.",
+  "properties": {
+    "user_id": { "type": "string" },
+    "draft_id": { "type": "string" },
+    "content_hash": { "type": "string" },
+    "ui_session": { "type": "string", "description": "Browser session id from Today. Not an MCP session." },
+    "nonce": { "type": "string" },
+    "expires_at": { "type": "string", "format": "date-time" },
+    "used_at": { "type": "string", "format": "date-time" },
+    "team_id": { "type": "string" }
+  },
+  "required": ["user_id", "draft_id", "nonce"],
+  "rls": {
+    "create": false,
+    "update": false,
+    "delete": false,
+    "read": {
+      "$or": [
+        { "data.user_id": "{{user.id}}" },
+        { "user_condition": { "role": "admin" } }
+      ]
+    }
+  }
+}

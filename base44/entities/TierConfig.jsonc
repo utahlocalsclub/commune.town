@@ -1,0 +1,50 @@
+{
+  "name": "TierConfig",
+  "type": "object",
+  "properties": {
+    "key": {
+      "type": "string",
+      "description": "Singleton key \u2014 always 'global'."
+    },
+    "route_overrides": {
+      "type": "object",
+      "description": "Map of route -> minimum plan key, set by the admin in Tier Management.",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "plan_prices": {
+      "type": "object",
+      "description": "Map of plan key -> { monthly, annual } price overrides.",
+      "additionalProperties": true
+    },
+    "commission_pcts": {
+      "type": "object",
+      "description": "Map of plan key -> referral commission %.",
+      "additionalProperties": {
+        "type": "number"
+      }
+    }
+  },
+  "required": [
+    "key"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": null,
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "name": "AILoop",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "goal": {
+      "type": "string",
+      "description": "What this loop is trying to improve, in plain words."
+    },
+    "agent_chain": {
+      "type": "array",
+      "default": [],
+      "description": "AIs that work the loop in order. Each passes its findings to the next; the last one writes the proposal.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "type": "string"
+          },
+          "agent_name": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "data_sources": {
+      "type": "array",
+      "default": [
+        "pipeline",
+        "calls",
+        "workflows",
+        "tasks"
+      ],
+      "items": {
+        "type": "string",
+        "enum": [
+          "pipeline",
+          "calls",
+          "workflows",
+          "tasks",
+          "contacts"
+        ]
+      }
+    },
+    "schedule": {
+      "type": "string",
+      "enum": [
+        "manual",
+        "daily",
+        "weekdays",
+        "weekly"
+      ],
+      "default": "daily"
+    },
+    "run_hour": {
+      "type": "number",
+      "default": 7
+    },
+    "run_day": {
+      "type": "number",
+      "default": 1
+    },
+    "tz_offset_minutes": {
+      "type": "number",
+      "default": 0
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "suggest",
+        "autonomous"
+      ],
+      "default": "suggest",
+      "enumColors": [
+        "blue",
+        "purple"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "paused"
+      ],
+      "default": "active",
+      "enumColors": [
+        "green",
+        "gray"
+      ]
+    },
+    "next_run_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "last_run_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "runs_count": {
+      "type": "number",
+      "default": 0
+    },
+    "approved_count": {
+      "type": "number",
+      "default": 0
+    },
+    "rejected_count": {
+      "type": "number",
+      "default": 0
+    },
+    "learnings": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "ts": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "name",
+    "goal"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

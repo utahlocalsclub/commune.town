@@ -1,0 +1,186 @@
+{
+  "name": "CallListGroup",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "contact_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "import",
+        "crm_selection",
+        "manual"
+      ],
+      "default": "crm_selection"
+    },
+    "import_file_name": {
+      "type": "string"
+    },
+    "total_contacts": {
+      "type": "number",
+      "default": 0
+    },
+    "contacts_called": {
+      "type": "number",
+      "default": 0
+    },
+    "contacts_converted": {
+      "type": "number",
+      "default": 0
+    },
+    "current_index": {
+      "type": "number",
+      "default": 0,
+      "description": "Where the last run stopped on this list (index fallback)."
+    },
+    "last_contact_id": {
+      "type": "string",
+      "description": "The PERSON the last run stopped on \u2014 the list's own resume anchor, used whenever no live session record survives."
+    },
+    "description": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "completed",
+        "archived"
+      ],
+      "default": "active"
+    },
+    "completion_count": {
+      "type": "number",
+      "default": 0
+    },
+    "round_blocks": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "morning",
+          "midday",
+          "afternoon"
+        ]
+      },
+      "default": [],
+      "description": "Time blocks already used by finished rounds (morning 8\u201311, midday 11\u20132, afternoon 2\u20135). Each of the 3 rounds runs in a different block."
+    },
+    "next_round_block": {
+      "type": "string",
+      "enum": [
+        "",
+        "morning",
+        "midday",
+        "afternoon"
+      ],
+      "default": ""
+    },
+    "next_round_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the next round is scheduled (start of its time block)."
+    },
+    "last_active_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "completed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "is_trashed": {
+      "type": "boolean",
+      "default": false
+    },
+    "trashed_stage": {
+      "type": "string"
+    },
+    "filter_industries": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "filter_cities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "filter_phases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "filter_contact_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "team_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "contact_ids"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.team_id": "{{user.team_id}}"
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.team_id": "{{user.team_id}}"
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.team_id": "{{user.team_id}}"
+        }
+      ]
+    }
+  }
+}

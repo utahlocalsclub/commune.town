@@ -1,0 +1,197 @@
+{
+  "name": "WorkflowEnrollment",
+  "type": "object",
+  "properties": {
+    "automation_id": {
+      "type": "string"
+    },
+    "automation_name": {
+      "type": "string"
+    },
+    "contact_id": {
+      "type": "string"
+    },
+    "contact_name": {
+      "type": "string"
+    },
+    "contact_email": {
+      "type": "string"
+    },
+    "user_id": {
+      "type": "string",
+      "description": "The app user who enrolled the contact (sender for merge tags)."
+    },
+    "team_id": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "paused",
+        "completed",
+        "stopped",
+        "failed"
+      ],
+      "default": "active"
+    },
+    "stop_reason": {
+      "type": "string"
+    },
+    "current_step_index": {
+      "type": "number",
+      "default": 0
+    },
+    "next_step_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "completed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "last_step_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "last_sent_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "last_message_id": {
+      "type": "string"
+    },
+    "last_thread_id": {
+      "type": "string"
+    },
+    "opens": {
+      "type": "number",
+      "default": 0,
+      "description": "How many times the recipient opened an email in this sequence (tracked by the 1\u00d71 pixel)."
+    },
+    "first_opened_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "last_opened_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "reply_count": {
+      "type": "number",
+      "default": 0
+    },
+    "last_reply_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Set the moment a reply from this contact is found in Gmail \u2014 shows as 'Replied' on the workflow."
+    },
+    "last_reply_check_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Last time Gmail was checked for a reply, so the queue throttles its checks."
+    },
+    "log": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "step": {
+            "type": "number"
+          },
+          "type": {
+            "type": "string"
+          },
+          "result": {
+            "type": "string"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "note": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "default": []
+    },
+    "steps_snapshot": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "default": []
+    }
+  },
+  "required": [
+    "automation_id",
+    "contact_id"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.user_id": "{{user.id}}"
+        },
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.team_id": "{{user.team_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "data.user_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "data.user_id": "{{user.id}}"
+        },
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.team_id": "{{user.team_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "data.user_id": "{{user.id}}"
+        },
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.team_id": "{{user.team_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

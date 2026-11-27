@@ -1,0 +1,156 @@
+{
+  "name": "Slide",
+  "type": "object",
+  "properties": {
+    "deck_id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "slide",
+        "video",
+        "form",
+        "cta"
+      ],
+      "default": "slide"
+    },
+    "order": {
+      "type": "number"
+    },
+    "content": {
+      "type": "string"
+    },
+    "media_url": {
+      "type": "string"
+    },
+    "media_type": {
+      "type": "string",
+      "enum": [
+        "image",
+        "video",
+        "youtube",
+        "vimeo"
+      ]
+    },
+    "background_color": {
+      "type": "string"
+    },
+    "text_color": {
+      "type": "string"
+    },
+    "audio_url": {
+      "type": "string"
+    },
+    "audio_autoplay": {
+      "type": "boolean",
+      "default": false
+    },
+    "audio_advance_on_complete": {
+      "type": "boolean",
+      "default": false
+    },
+    "auto_advance_seconds": {
+      "type": "number"
+    },
+    "snap_to_edges": {
+      "type": "boolean",
+      "default": true
+    },
+    "is_conditional": {
+      "type": "boolean",
+      "default": false
+    },
+    "condition_rules": {
+      "type": "string"
+    },
+    "avg_time_spent": {
+      "type": "number",
+      "default": 0
+    },
+    "total_views": {
+      "type": "number",
+      "default": 0
+    },
+    "drop_off_count": {
+      "type": "number",
+      "default": 0
+    },
+    "team_id": {
+      "type": "string"
+    },
+    "shared_with_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "User IDs granted access besides the creator. Public deck viewers load slides through publicShare, not this rule."
+    }
+  },
+  "required": [
+    "deck_id",
+    "type",
+    "order"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.shared_with_ids": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.team_id": "{{user.team_id}}"
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.shared_with_ids": "{{user.id}}"
+        },
+        {
+          "data.team_id": "{{user.team_id}}"
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.shared_with_ids": "{{user.id}}"
+        },
+        {
+          "data.team_id": "{{user.team_id}}"
+        }
+      ]
+    }
+  }
+}

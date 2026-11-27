@@ -1,0 +1,223 @@
+{
+  "name": "Opportunity",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "lead_id": {
+      "type": "string"
+    },
+    "contact_id": {
+      "type": "string"
+    },
+    "board": {
+      "type": "string",
+      "enum": [
+        "deals",
+        "projects",
+        "events"
+      ],
+      "default": "deals"
+    },
+    "contact_name": {
+      "type": "string"
+    },
+    "contact_company": {
+      "type": "string"
+    },
+    "expected_revenue": {
+      "type": "number"
+    },
+    "expected_value": {
+      "type": "number",
+      "description": "Expected deal value \u2014 drives the dashboard pipeline totals."
+    },
+    "probability": {
+      "type": "number"
+    },
+    "pipeline_stage": {
+      "type": "string"
+    },
+    "assigned_to": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "expected_close_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "opportunity",
+        "qualified",
+        "proposal",
+        "negotiation",
+        "won",
+        "lost"
+      ],
+      "default": "opportunity"
+    },
+    "kanban_card_id": {
+      "type": "string"
+    },
+    "activity_log": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "note": {
+            "type": "string"
+          },
+          "details": {
+            "type": "string"
+          },
+          "entity_id": {
+            "type": "string"
+          },
+          "entity_type": {
+            "type": "string"
+          },
+          "due_date": {
+            "type": "string"
+          },
+          "counter": {
+            "type": "string"
+          },
+          "removed": {
+            "type": "boolean",
+            "default": false
+          },
+          "completed": {
+            "type": "boolean",
+            "default": false
+          },
+          "cancelled": {
+            "type": "boolean",
+            "default": false
+          },
+          "completed_date": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "followup_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "followup_notes": {
+      "type": "string"
+    },
+    "next_step": {
+      "type": "string"
+    },
+    "meetings_count": {
+      "type": "number",
+      "default": 0
+    },
+    "emails_count": {
+      "type": "number",
+      "default": 0
+    },
+    "left_vm_count": {
+      "type": "number",
+      "default": 0
+    },
+    "left_message_count": {
+      "type": "number",
+      "default": 0
+    },
+    "call_count": {
+      "type": "number",
+      "default": 0
+    },
+    "spoken_to_count": {
+      "type": "number",
+      "default": 0
+    },
+    "texts_sent_count": {
+      "type": "number",
+      "default": 0
+    },
+    "comm_errors_count": {
+      "type": "number",
+      "default": 0
+    },
+    "card_color": {
+      "type": "string"
+    },
+    "team_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "lead_id"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.team_id": "{{user.team_id}}"
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.team_id": "{{user.team_id}}"
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.team_id": "{{user.team_id}}"
+        }
+      ]
+    }
+  }
+}

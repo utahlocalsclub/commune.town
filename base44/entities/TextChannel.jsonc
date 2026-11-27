@@ -1,0 +1,84 @@
+{
+  "name": "TextChannel",
+  "type": "object",
+  "properties": {
+    "provider": {
+      "type": "string",
+      "enum": [
+        "carrier",
+        "whatsapp",
+        "google_voice"
+      ],
+      "default": "carrier"
+    },
+    "phone_number": {
+      "type": "string",
+      "description": "The user's own phone number used to send texts (E.164 or plain digits)."
+    },
+    "label": {
+      "type": "string",
+      "description": "Friendly label, e.g. 'Work cell' or 'Google Voice'."
+    },
+    "is_default": {
+      "type": "boolean",
+      "default": false
+    },
+    "user_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "provider",
+    "phone_number"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.user_id": "{{user.id}}"
+        },
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "data.user_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "data.user_id": "{{user.id}}"
+        },
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "data.user_id": "{{user.id}}"
+        },
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

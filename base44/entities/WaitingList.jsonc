@@ -1,0 +1,82 @@
+{
+  "name": "WaitingList",
+  "type": "object",
+  "properties": {
+    "email": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "plan_interest": {
+      "type": "string",
+      "enum": [
+        "free",
+        "starter",
+        "pro",
+        "unlimited",
+        "team"
+      ],
+      "default": "starter"
+    },
+    "source": {
+      "type": "string",
+      "default": "landing_page"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "waiting",
+        "invited",
+        "onboarded",
+        "declined"
+      ],
+      "default": "waiting"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "email"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "created_by_id": "{{user.id}}"
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "created_by_id": "{{user.id}}"
+        }
+      ]
+    }
+  }
+}

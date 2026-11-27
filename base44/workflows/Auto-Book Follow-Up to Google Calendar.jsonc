@@ -1,0 +1,34 @@
+{
+  "name": "Auto-Book Follow-Up to Google Calendar",
+  "description": "When a contact's followup_date is set or changed, automatically create a Google Calendar event for the call-back.",
+  "trigger": {
+    "condition": "${ (.trigger.changed_fields | index(\"followup_date\") != null) }",
+    "config": {
+      "trigger_type": "entity",
+      "events": [
+        "update"
+      ],
+      "entity_name": "Contact"
+    }
+  },
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "auto_book_follow_up_to_google_calendar",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "run_function": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "autoBookFollowUp",
+            "args": {}
+          },
+          "then": "end"
+        }
+      }
+    ]
+  }
+}

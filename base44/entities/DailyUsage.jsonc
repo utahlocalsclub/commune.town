@@ -1,0 +1,79 @@
+{
+  "name": "DailyUsage",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "The user this daily usage record belongs to."
+    },
+    "user_email": {
+      "type": "string"
+    },
+    "date": {
+      "type": "string",
+      "description": "Usage day, YYYY-MM-DD (UTC)."
+    },
+    "emails_sent": {
+      "type": "number",
+      "default": 0,
+      "description": "Emails this user sent today (all send paths combined)."
+    },
+    "texts_sent": {
+      "type": "number",
+      "default": 0,
+      "description": "SMS/texts this user sent today (all providers combined)."
+    }
+  },
+  "required": [
+    "user_id",
+    "date"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "$or": [
+        {
+          "data.user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "created_by_id": "{{user.id}}"
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.user_id": "{{user.id}}"
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.user_id": "{{user.id}}"
+        }
+      ]
+    }
+  }
+}

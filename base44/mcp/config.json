@@ -1,0 +1,18 @@
+{
+  "auth": "oauth",
+  "tools": {
+    "entity_overrides": {
+      "PendingMessage": { "operations": ["read"] },
+      "SocialDraftApproval": { "operations": [] },
+      "SocialDraftConfirm": { "operations": [] }
+    },
+    "functions": [
+      {
+        "name": "socialDraft",
+        "description": "Medical social approval. Disabled for MCP because an OAuth assistant acts as the user.",
+        "handler": "socialDraft",
+        "disabled": true
+      }
+    ]
+  }
+}

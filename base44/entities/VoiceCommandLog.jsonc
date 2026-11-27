@@ -1,0 +1,96 @@
+{
+  "name": "VoiceCommandLog",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "description": "Email of the user who spoke the command (for admin grouping)."
+    },
+    "agent_id": {
+      "type": "string",
+      "description": "Primary AI that handled the command."
+    },
+    "agent_name": {
+      "type": "string"
+    },
+    "command": {
+      "type": "string",
+      "description": "The exact words the user said."
+    },
+    "response_summary": {
+      "type": "string",
+      "description": "What each AI on the call answered, prefixed with their name."
+    },
+    "joined_agents": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "Other AI employees that were on the call for this command."
+    },
+    "directives": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "App directives the AIs executed for this command (navigate, call, add_agent, ...)."
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "completed",
+        "failed"
+      ],
+      "default": "completed"
+    },
+    "channel": {
+      "type": "string",
+      "default": "voice"
+    }
+  },
+  "required": [
+    "command",
+    "status"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "created_by_id": "{{user.id}}"
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "created_by_id": "{{user.id}}"
+        }
+      ]
+    }
+  }
+}

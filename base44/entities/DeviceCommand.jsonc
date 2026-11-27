@@ -1,0 +1,72 @@
+{
+  "name": "DeviceCommand",
+  "type": "object",
+  "properties": {
+    "command": {
+      "type": "string",
+      "description": "Type of cross-device command, e.g. 'call_started'."
+    },
+    "contact_id": {
+      "type": "string",
+      "description": "Contact the action was performed on."
+    },
+    "contact_name": {
+      "type": "string"
+    },
+    "search_url": {
+      "type": "string",
+      "description": "The URL the other synced device should open (e.g. a Google search for the business)."
+    },
+    "origin_device_id": {
+      "type": "string",
+      "description": "Device that performed the action \u2014 other devices react, the origin device ignores its own command."
+    },
+    "handled": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether a synced device already handled this command."
+    }
+  },
+  "required": [
+    "command"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

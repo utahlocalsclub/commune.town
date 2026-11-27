@@ -1,0 +1,410 @@
+{
+  "name": "Account",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "company_type": {
+      "type": "string",
+      "enum": [
+        "company",
+        "individual"
+      ],
+      "default": "company"
+    },
+    "industry": {
+      "type": "string"
+    },
+    "business_type": {
+      "type": "string",
+      "description": "Full business type label, e.g. 'Food and Beverage: Cafe/Coffee Shop'."
+    },
+    "description": {
+      "type": "string",
+      "description": "What the business does, who they serve, and anything useful for marketing them."
+    },
+    "revenue": {
+      "type": "number"
+    },
+    "tier": {
+      "type": "string",
+      "enum": [
+        "Key Account",
+        "A",
+        "B",
+        "C"
+      ],
+      "default": "B"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "inactive",
+        "prospect"
+      ],
+      "default": "active"
+    },
+    "owner": {
+      "type": "string"
+    },
+    "website": {
+      "type": "string"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "mobile": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "street": {
+      "type": "string"
+    },
+    "street2": {
+      "type": "string"
+    },
+    "city": {
+      "type": "string"
+    },
+    "state": {
+      "type": "string"
+    },
+    "zip": {
+      "type": "string"
+    },
+    "country": {
+      "type": "string"
+    },
+    "vat": {
+      "type": "string"
+    },
+    "ref": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "odoo_id": {
+      "type": "number"
+    },
+    "last_activity": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "sale_amount": {
+      "type": "number"
+    },
+    "commission_amount": {
+      "type": "number"
+    },
+    "commission_rate": {
+      "type": "number"
+    },
+    "contract_start_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "contract_end_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "contract_file_url": {
+      "type": "string"
+    },
+    "sale_type": {
+      "type": "string"
+    },
+    "items_included": {
+      "type": "string"
+    },
+    "sale_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "opportunity_id": {
+      "type": "string"
+    },
+    "team_id": {
+      "type": "string"
+    },
+    "client_since": {
+      "type": "string",
+      "format": "date"
+    },
+    "primary_contact_name": {
+      "type": "string"
+    },
+    "primary_contact_email": {
+      "type": "string"
+    },
+    "primary_contact_phone": {
+      "type": "string"
+    },
+    "primary_contact_preferred_channel": {
+      "type": "string",
+      "enum": [
+        "",
+        "phone",
+        "text",
+        "email"
+      ],
+      "default": ""
+    },
+    "sales_rep": {
+      "type": "string"
+    },
+    "account_manager": {
+      "type": "string"
+    },
+    "onboarding_specialist": {
+      "type": "string"
+    },
+    "publication": {
+      "type": "string",
+      "description": "Market/publication this client advertises in."
+    },
+    "services": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "Services we deliver for this client (print, digital, listings, reviews, social, etc.)."
+    },
+    "socials": {
+      "type": "object",
+      "properties": {
+        "facebook": {
+          "type": "string"
+        },
+        "instagram": {
+          "type": "string"
+        },
+        "google_business": {
+          "type": "string"
+        },
+        "google_maps": {
+          "type": "string"
+        },
+        "yelp": {
+          "type": "string"
+        },
+        "tiktok": {
+          "type": "string"
+        },
+        "linkedin": {
+          "type": "string"
+        },
+        "youtube": {
+          "type": "string"
+        }
+      }
+    },
+    "manages_listings": {
+      "type": "boolean",
+      "default": false
+    },
+    "manages_reviews": {
+      "type": "boolean",
+      "default": false
+    },
+    "marketing_notes": {
+      "type": "string"
+    },
+    "billing_same_as_mailing": {
+      "type": "boolean",
+      "default": true
+    },
+    "billing_email": {
+      "type": "string"
+    },
+    "invoice_format": {
+      "type": "string"
+    },
+    "receipt_preference": {
+      "type": "string"
+    },
+    "tax_exempt_id": {
+      "type": "string"
+    },
+    "po_number": {
+      "type": "string"
+    },
+    "agreement_number": {
+      "type": "string"
+    },
+    "payment_terms": {
+      "type": "string"
+    },
+    "monthly_amount": {
+      "type": "number"
+    },
+    "contract_total": {
+      "type": "number"
+    },
+    "duration_months": {
+      "type": "number"
+    },
+    "discount_percent": {
+      "type": "number"
+    },
+    "renewal_status": {
+      "type": "string"
+    },
+    "renewal_type": {
+      "type": "string"
+    },
+    "contract_items": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "gross": {
+            "type": "number"
+          },
+          "discount": {
+            "type": "number"
+          },
+          "subtotal": {
+            "type": "number"
+          },
+          "monthly": {
+            "type": "number"
+          },
+          "editions": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "amendments": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "created_by": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "documents": {
+      "type": "array",
+      "default": [],
+      "description": "Uploaded client files (contracts, amendments, invoices, brand assets). Private files are opened through short-lived signed links.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "file_uri": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "Contract",
+              "Amendment",
+              "Invoice",
+              "Brand Assets",
+              "Creative",
+              "Other"
+            ],
+            "default": "Other"
+          },
+          "uploaded_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "uploaded_by": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "exclude_from_automations": {
+      "type": "boolean",
+      "default": false,
+      "description": "Active clients worked personally \u2014 kept out of call lists, drip campaigns, and automated outreach."
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.team_id": "{{user.team_id}}"
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.team_id": "{{user.team_id}}"
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.team_id": "{{user.team_id}}"
+        }
+      ]
+    }
+  }
+}

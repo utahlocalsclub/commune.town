@@ -1,0 +1,47 @@
+{
+  "description": "Every morning at 7am, Naomi runs each user's daily check-in and emails them their briefing \u2014 what got done, what's waiting on approval, and recommendations for tomorrow.",
+  "name": "Daily Autonomy Check-In",
+  "trigger": {
+    "condition": null,
+    "config": {
+      "trigger_type": "scheduled",
+      "events": [],
+      "schedule_mode": "recurring",
+      "cron_expression": "0 7 * * *",
+      "one_time_date": null,
+      "timezone": "America/New_York",
+      "interval_value": null,
+      "interval_unit": null,
+      "interval_anchor": null,
+      "ends_type": "never",
+      "ends_on_date": null,
+      "ends_after_count": null
+    }
+  },
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "daily_autonomy_checkin",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "run_checkins": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "autonomyEngine",
+            "args": {
+              "action": "daily_check_in_all"
+            }
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Run daily check-ins",
+            "description": "Email each user their briefing"
+          }
+        }
+      }
+    ]
+  }
+}

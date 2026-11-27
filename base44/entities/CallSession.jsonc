@@ -1,0 +1,218 @@
+{
+  "name": "CallSession",
+  "type": "object",
+  "properties": {
+    "list_id": {
+      "type": "string"
+    },
+    "list_name": {
+      "type": "string"
+    },
+    "contacts_total": {
+      "type": "number",
+      "default": 0
+    },
+    "contacts_called": {
+      "type": "number",
+      "default": 0
+    },
+    "total_seconds": {
+      "type": "number",
+      "default": 0
+    },
+    "session_log": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "contactId": {
+            "type": "string"
+          },
+          "contact_name": {
+            "type": "string"
+          },
+          "contactId_legacy": {
+            "type": "string"
+          },
+          "contactName": {
+            "type": "string"
+          },
+          "phaseBefore": {
+            "type": "string"
+          },
+          "phase_before": {
+            "type": "string"
+          },
+          "phaseAfter": {
+            "type": "string"
+          },
+          "phase_after": {
+            "type": "string"
+          },
+          "tagsAdded": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "tags_added": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "tagsRemoved": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "templatesUsed": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "templates_used": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "automations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "meetingBooked": {
+            "type": "boolean"
+          },
+          "meeting_booked": {
+            "type": "boolean"
+          },
+          "todoAdded": {
+            "type": "boolean"
+          },
+          "todo_added": {
+            "type": "boolean"
+          },
+          "callLater": {
+            "type": "string"
+          },
+          "call_later": {
+            "type": "string"
+          },
+          "callMade": {
+            "type": "boolean",
+            "description": "True when the Call button was pressed for this contact (a call was placed), even if no one spoke / no VM was left."
+          },
+          "call_made": {
+            "type": "boolean"
+          },
+          "spokenTo": {
+            "type": "boolean"
+          },
+          "leftVM": {
+            "type": "boolean"
+          },
+          "left_vm": {
+            "type": "boolean"
+          },
+          "leftMessage": {
+            "type": "boolean"
+          },
+          "left_message": {
+            "type": "boolean"
+          },
+          "sentText": {
+            "type": "boolean"
+          },
+          "commError": {
+            "type": "boolean"
+          },
+          "timeOnPage": {
+            "type": "number"
+          },
+          "time_on_page": {
+            "type": "number"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "completed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "completion_number": {
+      "type": "number",
+      "default": 1
+    },
+    "current_index": {
+      "type": "number",
+      "default": 0
+    },
+    "current_contact_id": {
+      "type": "string",
+      "description": "The contact the user is currently ON (position anchor). Resume lands on this exact person even if the list order or membership changed between sessions."
+    },
+    "call_seconds": {
+      "type": "number",
+      "default": 0
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": [
+    "list_id"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

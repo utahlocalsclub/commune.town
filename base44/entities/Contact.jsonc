@@ -1,0 +1,740 @@
+{
+  "name": "Contact",
+  "type": "object",
+  "properties": {
+    "is_company": {
+      "type": "boolean",
+      "default": false
+    },
+    "company_location_type": {
+      "type": "string",
+      "enum": [
+        "",
+        "hq",
+        "branch"
+      ],
+      "default": ""
+    },
+    "name": {
+      "type": "string"
+    },
+    "job_position": {
+      "type": "string"
+    },
+    "role": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "email_secondary": {
+      "type": "string"
+    },
+    "additional_emails": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "Third and further email addresses for this contact."
+    },
+    "phone": {
+      "type": "string"
+    },
+    "phone_type": {
+      "type": "string",
+      "enum": [
+        "phone",
+        "mobile",
+        "whatsapp",
+        "skype"
+      ],
+      "default": "phone"
+    },
+    "phone_secondary": {
+      "type": "string"
+    },
+    "phone_secondary_type": {
+      "type": "string",
+      "enum": [
+        "phone",
+        "mobile",
+        "whatsapp",
+        "skype"
+      ],
+      "default": "mobile"
+    },
+    "mobile": {
+      "type": "string"
+    },
+    "phone_numbers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "number": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "phone",
+              "mobile",
+              "whatsapp",
+              "skype"
+            ],
+            "default": "phone"
+          },
+          "label": {
+            "type": "string"
+          }
+        }
+      },
+      "default": []
+    },
+    "company": {
+      "type": "string"
+    },
+    "account_id": {
+      "type": "string"
+    },
+    "display_contact_id": {
+      "type": "string"
+    },
+    "street": {
+      "type": "string"
+    },
+    "street2": {
+      "type": "string"
+    },
+    "city": {
+      "type": "string"
+    },
+    "state": {
+      "type": "string"
+    },
+    "zip": {
+      "type": "string"
+    },
+    "country": {
+      "type": "string"
+    },
+    "website": {
+      "type": "string"
+    },
+    "vat": {
+      "type": "string"
+    },
+    "linkedin": {
+      "type": "string"
+    },
+    "twitter": {
+      "type": "string"
+    },
+    "instagram": {
+      "type": "string"
+    },
+    "facebook": {
+      "type": "string"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "decision_maker"
+      ],
+      "default": "low"
+    },
+    "is_poc": {
+      "type": "boolean",
+      "default": false,
+      "description": "Point of Contact \u2014 when true on an associated contact, this person receives all emails/automations sent to the parent company contact."
+    },
+    "source": {
+      "type": "string"
+    },
+    "pipeline_phase": {
+      "type": "string",
+      "enum": [
+        "New",
+        "Called",
+        "Interested",
+        "Meeting Set",
+        "Proposal",
+        "Negotiation",
+        "Won",
+        "Lost"
+      ],
+      "default": "New"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "call_history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "note": {
+            "type": "string"
+          },
+          "duration_minutes": {
+            "type": "number"
+          },
+          "phase_before": {
+            "type": "string"
+          },
+          "phase_after": {
+            "type": "string"
+          },
+          "priority_before": {
+            "type": "string"
+          },
+          "priority_after": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "activity_log": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "note": {
+            "type": "string"
+          },
+          "details": {
+            "type": "string"
+          },
+          "entity_id": {
+            "type": "string",
+            "description": "Id of the linked entity (CalendarEvent, TodoItem, Activity) this entry represents, if any."
+          },
+          "entity_type": {
+            "type": "string"
+          },
+          "due_date": {
+            "type": "string"
+          },
+          "counter": {
+            "type": "string",
+            "description": "Interaction counter this push belongs to (called, spoke_to, left_vm, ...) \u2014 used for the counter history popup and the 24h recently-pressed highlight."
+          },
+          "removed": {
+            "type": "boolean",
+            "default": false
+          },
+          "completed": {
+            "type": "boolean",
+            "default": false
+          },
+          "cancelled": {
+            "type": "boolean",
+            "default": false
+          },
+          "completed_date": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "meetings_count": {
+      "type": "number",
+      "default": 0
+    },
+    "emails_count": {
+      "type": "number",
+      "default": 0
+    },
+    "left_vm_count": {
+      "type": "number",
+      "default": 0
+    },
+    "left_message_count": {
+      "type": "number",
+      "default": 0
+    },
+    "spoken_to_count": {
+      "type": "number",
+      "default": 0
+    },
+    "texts_sent_count": {
+      "type": "number",
+      "default": 0
+    },
+    "comm_errors_count": {
+      "type": "number",
+      "default": 0
+    },
+    "media_files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "uploaded_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "uploaded_by": {
+            "type": "string",
+            "description": "Display name/email of the user who uploaded this file."
+          },
+          "uploaded_by_id": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "comments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string"
+                },
+                "author": {
+                  "type": "string"
+                },
+                "author_id": {
+                  "type": "string"
+                },
+                "timestamp": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "followup_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "followup_notes": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "shared_with_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "User IDs this record was sent to as a COPY (Send to Team). Recipients can view and edit their copy; the sender keeps their original \u2014 the two never sync."
+    },
+    "odoo_id": {
+      "type": "number"
+    },
+    "last_activity": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "last_comm_method": {
+      "type": "string",
+      "enum": [
+        "",
+        "phone",
+        "google_voice",
+        "whatsapp",
+        "email",
+        "direct_message"
+      ],
+      "default": "",
+      "description": "Structured last communication channel."
+    },
+    "preferred_contact_method": {
+      "type": "string",
+      "enum": [
+        "",
+        "phone",
+        "google_voice",
+        "whatsapp",
+        "email",
+        "sms",
+        "any"
+      ],
+      "default": "",
+      "description": "Contact's preferred communication method."
+    },
+    "preferred_call_time": {
+      "type": "string",
+      "enum": [
+        "",
+        "morning",
+        "afternoon",
+        "evening",
+        "custom"
+      ],
+      "default": "",
+      "description": "When this contact asked to be called: morning = 8\u201311 AM, afternoon = 11 AM\u20132 PM, evening = 3\u20136 PM, or custom (see preferred_call_time_note)."
+    },
+    "preferred_call_time_note": {
+      "type": "string",
+      "description": "Specific preferred call time, e.g. 'only after 4pm', 'Tuesdays at 10', or any exact time they gave."
+    },
+    "call_list_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "called",
+        "not_fit",
+        "said_no",
+        "follow_up_3days",
+        "follow_up_2nd",
+        "follow_up_12months"
+      ],
+      "default": "pending"
+    },
+    "call_notes": {
+      "type": "string"
+    },
+    "last_call_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "call_count": {
+      "type": "number",
+      "default": 0
+    },
+    "no_answer_count": {
+      "type": "number",
+      "default": 0,
+      "description": "How many times this contact was called with no answer \u2014 shown as a no-answer badge on their card (red at 3+) and on their pipeline deal card."
+    },
+    "do_not_call": {
+      "type": "boolean",
+      "default": false
+    },
+    "do_not_whatsapp": {
+      "type": "boolean",
+      "default": false,
+      "description": "Contact opted out of WhatsApp messaging."
+    },
+    "email_bounced": {
+      "type": "boolean",
+      "default": false,
+      "description": "True when an email to this contact bounced back as undeliverable. All automated email to them is held until a working address is found."
+    },
+    "bounced_emails": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "Addresses that bounced (lowercase). Email to these addresses is always blocked."
+    },
+    "email_bounced_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "email_fix_status": {
+      "type": "string",
+      "enum": [
+        "",
+        "needs_fix",
+        "found",
+        "not_found"
+      ],
+      "default": "",
+      "enumColors": [
+        "gray",
+        "red",
+        "green",
+        "yellow"
+      ],
+      "description": "needs_fix = waiting for a new address; found = a replacement was found and the email re-sent; not_found = the AI couldn't find one, fix by hand."
+    },
+    "email_fix_note": {
+      "type": "string",
+      "description": "Where the replacement address came from, or why none was found."
+    },
+    "bad_phones": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "Phone numbers marked as not working from a communication error on the contact card."
+    },
+    "phone_fix_status": {
+      "type": "string",
+      "enum": [
+        "",
+        "needs_fix",
+        "found",
+        "not_found"
+      ],
+      "default": "",
+      "enumColors": [
+        "gray",
+        "red",
+        "green",
+        "yellow"
+      ],
+      "description": "needs_fix = waiting for a working number; found = a replacement was saved; not_found = the AI couldn't find one, fix by hand."
+    },
+    "phone_fix_note": {
+      "type": "string",
+      "description": "Where the replacement number came from, or why none was found."
+    },
+    "call_list_industry": {
+      "type": "string"
+    },
+    "sub_industry": {
+      "type": "string",
+      "description": "Comma-separated sub-specialties under the main industry (e.g. 'Decks, Siding, Framing')."
+    },
+    "services": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "Services the business offers (tag-style, user-entered or synced from Google)."
+    },
+    "call_list_automation": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string"
+    },
+    "google_category": {
+      "type": "string",
+      "description": "Google Business Profile category."
+    },
+    "industries": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "related_contact_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "business_hours": {
+      "type": "object",
+      "properties": {
+        "monday": {
+          "type": "string"
+        },
+        "tuesday": {
+          "type": "string"
+        },
+        "wednesday": {
+          "type": "string"
+        },
+        "thursday": {
+          "type": "string"
+        },
+        "friday": {
+          "type": "string"
+        },
+        "saturday": {
+          "type": "string"
+        },
+        "sunday": {
+          "type": "string"
+        }
+      }
+    },
+    "google_maps_url": {
+      "type": "string"
+    },
+    "google_business_url": {
+      "type": "string"
+    },
+    "business_description": {
+      "type": "string"
+    },
+    "star_rating": {
+      "type": "number"
+    },
+    "google_rating_count": {
+      "type": "number",
+      "description": "Number of Google reviews/ratings for this business contact."
+    },
+    "last_google_sync": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Last time this contact was auto-synced with Google data."
+    },
+    "relationship_types": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "business_logo_url": {
+      "type": "string"
+    },
+    "cover_photo_url": {
+      "type": "string"
+    },
+    "promo_video_url": {
+      "type": "string"
+    },
+    "gallery_photos": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "expected_value": {
+      "type": "number"
+    },
+    "assigned_to": {
+      "type": "string"
+    },
+    "deals_phase": {
+      "type": "string"
+    },
+    "projects_phase": {
+      "type": "string"
+    },
+    "events_phase": {
+      "type": "string"
+    },
+    "group_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "photo_url": {
+      "type": "string"
+    },
+    "created_method": {
+      "type": "string",
+      "enum": [
+        "manual",
+        "excel_import",
+        "paste_import",
+        "ai_extract",
+        "call_list_import",
+        "google_maps",
+        "odoo_sync",
+        "crm_selection"
+      ],
+      "default": "manual"
+    },
+    "created_source_name": {
+      "type": "string"
+    },
+    "archived": {
+      "type": "boolean",
+      "default": false
+    },
+    "archived_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "team_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.shared_with_ids": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.team_id": "{{user.team_id}}"
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.shared_with_ids": {
+            "$in": [
+              "{{user.id}}"
+            ]
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.shared_with_ids": "{{user.id}}"
+        },
+        {
+          "data.team_id": "{{user.team_id}}"
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.shared_with_ids": "{{user.id}}"
+        },
+        {
+          "data.team_id": "{{user.team_id}}"
+        }
+      ]
+    }
+  }
+}

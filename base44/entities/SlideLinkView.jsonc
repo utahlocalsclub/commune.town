@@ -1,0 +1,114 @@
+{
+  "name": "SlideLinkView",
+  "type": "object",
+  "properties": {
+    "slide_link_id": {
+      "type": "string"
+    },
+    "deck_id": {
+      "type": "string"
+    },
+    "opened_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "closed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "total_time_seconds": {
+      "type": "number",
+      "default": 0
+    },
+    "time_per_slide": {
+      "type": "string"
+    },
+    "slides_viewed": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "completed": {
+      "type": "boolean",
+      "default": false
+    },
+    "drop_off_slide_id": {
+      "type": "string"
+    },
+    "drop_off_slide_title": {
+      "type": "string"
+    },
+    "last_slide_index": {
+      "type": "number",
+      "default": 0
+    },
+    "ip_address": {
+      "type": "string"
+    },
+    "device_type": {
+      "type": "string"
+    },
+    "browser": {
+      "type": "string"
+    },
+    "location_city": {
+      "type": "string"
+    },
+    "location_region": {
+      "type": "string"
+    },
+    "location_country": {
+      "type": "string"
+    },
+    "referrer": {
+      "type": "string"
+    },
+    "exit_slide_title": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "slide_link_id",
+    "deck_id"
+  ],
+  "rls": {
+    "create": null,
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

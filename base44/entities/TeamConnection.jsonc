@@ -1,0 +1,102 @@
+{
+  "name": "TeamConnection",
+  "type": "object",
+  "properties": {
+    "team_id": {
+      "type": "string",
+      "description": "Team that owns this connected account."
+    },
+    "team_name": {
+      "type": "string"
+    },
+    "service": {
+      "type": "string",
+      "description": "Connector type key, e.g. 'gmail'."
+    },
+    "connector_id": {
+      "type": "string"
+    },
+    "connected_by_id": {
+      "type": "string",
+      "description": "Team lead who consented the account."
+    },
+    "connected_by_email": {
+      "type": "string"
+    },
+    "connected_by_name": {
+      "type": "string"
+    },
+    "account_label": {
+      "type": "string",
+      "description": "Email/username of the connected account, shown on the team's card."
+    },
+    "active": {
+      "type": "boolean",
+      "default": true
+    },
+    "last_used_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "last_used_by": {
+      "type": "string",
+      "description": "Member who last acted through this team account."
+    }
+  },
+  "required": [
+    "team_id",
+    "service"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.team_id": "{{user.team_id}}"
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.team_id": "{{user.team_id}}"
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.team_id": "{{user.team_id}}"
+        }
+      ]
+    }
+  }
+}

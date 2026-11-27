@@ -1,0 +1,283 @@
+@import url('https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap');
+@import 'react-quill/dist/quill.snow.css';
+/* base44-workspace-fonts:start */
+@font-face {
+  font-family: 'Helvetica Bold';
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url('https://media.base44.com/files/public/builder-assets/wix-fonts/helvetica-700-normal.woff2') format('woff2');
+}
+/* base44-workspace-fonts:end */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 12% 97%;
+    --foreground: 220 14% 28%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 14% 28%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 16% 22%;
+    --primary: 203 97% 64%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 10% 93%;
+    --secondary-foreground: 220 16% 22%;
+    --muted: 220 10% 93%;
+    --muted-foreground: 220 8% 46%;
+    --accent: 220 14% 93%;
+    --accent-foreground: 186 58% 35%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 12% 86%;
+    --input: 220 12% 86%;
+    --ring: 186 58% 42%;
+    --radius: 0rem;
+    --font-inter: 'Raleway', sans-serif;
+    --font-syne: 'Helvetica Bold', sans-serif;
+    --font-ui: 'Inter', sans-serif;
+    --font-code: 'JetBrains Mono', monospace;
+    --sidebar-background: 222 16% 11%;
+    --sidebar-foreground: 220 10% 85%;
+    --sidebar-primary: 186 58% 42%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 222 16% 8%;
+    --sidebar-accent-foreground: 220 10% 88%;
+    --sidebar-border: 222 16% 6%;
+    --sidebar-ring: 186 58% 42%;
+  }
+
+  .dark {
+    --background: 222 16% 7%;
+    --foreground: 220 10% 92%;
+    --card: 222 16% 10%;
+    --card-foreground: 220 10% 92%;
+    --popover: 222 16% 10%;
+    --popover-foreground: 220 10% 92%;
+    --primary: 186 58% 45%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 222 16% 14%;
+    --secondary-foreground: 220 10% 88%;
+    --muted: 222 16% 14%;
+    --muted-foreground: 220 8% 52%;
+    --accent: 222 16% 18%;
+    --accent-foreground: 186 58% 55%;
+    --destructive: 0 62% 38%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 222 16% 16%;
+    --input: 222 16% 16%;
+    --ring: 186 58% 45%;
+    --sidebar-background: 222 16% 5%;
+    --sidebar-foreground: 220 10% 88%;
+    --sidebar-primary: 186 58% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 222 16% 10%;
+    --sidebar-accent-foreground: 220 10% 88%;
+    --sidebar-border: 222 16% 8%;
+    --sidebar-ring: 186 58% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-inter;
+  }
+  h1, h2, h3 {
+    @apply font-inter font-bold;
+  }
+}
+
+/* Scrollbar styling */
+.overflow-x-auto::-webkit-scrollbar,
+.overflow-y-auto::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+.overflow-x-auto::-webkit-scrollbar-track,
+.overflow-y-auto::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+  border-radius: 4px;
+}
+.overflow-x-auto::-webkit-scrollbar-thumb,
+.overflow-y-auto::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.4);
+  border-radius: 4px;
+}
+.overflow-x-auto::-webkit-scrollbar-thumb:hover,
+.overflow-y-auto::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.6);
+}
+
+/* Contact card form — inline labels + color coding (empty=gray, filled=dark) */
+.contact-form label.uppercase.tracking-wide { display: none; }
+.contact-form input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="date"]):not([type="time"]):not([type="datetime-local"]):not([type="number"])::placeholder,
+.contact-form textarea::placeholder {
+  color: hsl(var(--muted-foreground));
+}
+.contact-form input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):placeholder-shown,
+.contact-form textarea:placeholder-shown {
+  background-color: hsl(var(--muted) / 0.35);
+}
+.contact-form input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not(:placeholder-shown),
+.contact-form textarea:not(:placeholder-shown),
+.contact-form select {
+  background-color: hsl(var(--card));
+  font-weight: 500;
+}
+
+/* Compact/Tesla mode: force single-column stacking for all grids and flex rows */
+.compact-stack .grid {
+  grid-template-columns: 1fr !important;
+}
+.compact-stack .sm\:flex-row,
+.compact-stack .md\:flex-row {
+  flex-direction: column !important;
+}
+
+/* ReactQuill Gmail-style editor */
+.ql-toolbar.ql-snow {
+  border: none !important;
+  border-bottom: 1px solid hsl(var(--border)) !important;
+  padding: 4px 8px !important;
+}
+.ql-container.ql-snow {
+  border: none !important;
+  min-height: 200px;
+}
+.ql-editor {
+  min-height: 200px;
+  font-size: 14px;
+}
+.ql-editor.ql-blank::before {
+  color: hsl(var(--muted-foreground)) !important;
+  font-style: normal !important;
+}
+
+/* Workflow email editor: Quill zeroes paragraph margins, so the editor looked
+   tighter than the email a recipient actually receives. Match the inbox. */
+.wf-email-editor .ql-editor p {
+  margin: 0 0 1em;
+}
+.wf-email-editor .ql-editor p:last-child {
+  margin-bottom: 0;
+}
+
+/* Workflow card email preview — the real inbox rendering of the body */
+.email-body-preview {
+  line-height: 1.5;
+  color: hsl(var(--foreground));
+  word-break: break-word;
+}
+.email-body-preview p {
+  margin: 0 0 1em;
+}
+.email-body-preview p:last-child {
+  margin-bottom: 0;
+}
+.email-body-preview a {
+  color: hsl(var(--primary));
+  text-decoration: underline;
+}
+.email-body-preview ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+  margin: 0 0 1em;
+}
+.email-body-preview ol {
+  list-style: decimal;
+  padding-left: 1.25rem;
+  margin: 0 0 1em;
+}
+.email-body-preview blockquote {
+  border-left: 3px solid hsl(var(--border));
+  padding-left: 0.6rem;
+  margin: 0 0 1em;
+  color: hsl(var(--muted-foreground));
+}
+
+/* Inline workflow email editor (Quill inside a workflow card). The card is
+   narrow, so the toolbar wraps, the body scrolls inside its own box instead of
+   spilling out of the card, and long links/words wrap rather than stretching it. */
+.wf-inline-editor .ql-toolbar.ql-snow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 6px !important;
+}
+.wf-inline-editor .ql-toolbar.ql-snow .ql-formats {
+  margin-right: 4px !important;
+}
+.wf-inline-editor .ql-container.ql-snow {
+  border: none !important;
+  min-height: 0;
+  font-family: inherit;
+  font-size: 12px;
+}
+.wf-inline-editor .ql-editor {
+  min-height: 120px;
+  max-height: 170px;
+  overflow-y: auto;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  padding: 8px 10px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.wf-inline-editor.wf-tall .ql-editor {
+  min-height: 340px;
+  max-height: 440px;
+}
+.wf-inline-editor .ql-editor p {
+  margin: 0 0 0.75em;
+}
+.wf-inline-editor .ql-editor p:last-child {
+  margin-bottom: 0;
+}
+.wf-inline-editor .ql-editor a {
+  color: hsl(var(--primary));
+  text-decoration: underline;
+}
+/* The link popup lives inside the narrow card, so keep it on the left edge and
+   narrow enough that clipping never hides the URL field or its buttons. */
+.wf-inline-editor .ql-tooltip {
+  left: 0 !important;
+  max-width: 100%;
+  white-space: normal;
+  z-index: 5;
+}
+.wf-inline-editor .ql-tooltip input[type="text"] {
+  width: 110px;
+}
+
+/* Full email editor inside the workflow modal — same inbox spacing, and the
+   body scrolls so a link-heavy email can't push the toolbar or footer away. */
+.wf-email-editor .ql-container.ql-snow {
+  min-height: 0;
+}
+.wf-email-editor .ql-editor {
+  min-height: 240px;
+  max-height: 46vh;
+  overflow-y: auto;
+  overflow-wrap: break-word;
+}
+
+/* Menu buttons (sidebar nav, sidebar menus) appear sunken-in while pressed,
+   with a subtle color shift for tactile feedback */
+aside nav a,
+aside button {
+  transition: box-shadow 0.1s ease, transform 0.1s ease, filter 0.1s ease;
+}
+aside nav a:active,
+aside button:active {
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.35);
+  filter: brightness(0.9);
+  transform: translateY(1px);
+}

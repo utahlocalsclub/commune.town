@@ -1,0 +1,47 @@
+{
+  "name": "Team Feed \u2014 Contact Updates",
+  "description": "Logs contact additions and meaningful contact changes by any member to the centralized team activity feed.",
+  "trigger": {
+    "config": {
+      "trigger_type": "entity",
+      "entity_name": "Contact",
+      "events": [
+        "create",
+        "update"
+      ]
+    },
+    "condition": "${ .trigger.old_data == null or ((.trigger.data.name // \"\") != (.trigger.old_data.name // \"\") or (.trigger.data.phone // \"\") != (.trigger.old_data.phone // \"\") or (.trigger.data.email // \"\") != (.trigger.old_data.email // \"\") or (.trigger.data.company // \"\") != (.trigger.old_data.company // \"\") or (.trigger.data.pipeline_phase // \"\") != (.trigger.old_data.pipeline_phase // \"\") or (.trigger.data.priority // \"\") != (.trigger.old_data.priority // \"\")) }"
+  },
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "team_feed_contact_updates",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "log_contact": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "logTeamActivity",
+            "args": {
+              "entity_type": "Contact",
+              "entity_id": "${ .trigger.data.id }",
+              "entity_name": "${ .trigger.data.name // \"\" }",
+              "action": "${ if .trigger.old_data == null then \"created\" else \"updated\" end }",
+              "details": "${ if .trigger.old_data == null then \"New contact\" else \"Stage: \" + (.trigger.data.pipeline_phase // \"\") end }",
+              "team_id": "${ .trigger.data.team_id }",
+              "user_id": "${ .trigger.data.created_by_id }"
+            }
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Log contact change to team feed",
+            "description": "Feed entry with throttling"
+          }
+        }
+      }
+    ]
+  }
+}

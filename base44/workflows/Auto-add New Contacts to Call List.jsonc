@@ -1,0 +1,34 @@
+{
+  "name": "Auto-add New Contacts to Call List",
+  "description": "",
+  "trigger": {
+    "condition": null,
+    "config": {
+      "trigger_type": "entity",
+      "events": [
+        "create"
+      ],
+      "entity_name": "Contact"
+    }
+  },
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "auto_add_new_contacts_to_call_list",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "run_function": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "addToCallList",
+            "args": {}
+          },
+          "then": "end"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "name": "AutonomyProfile",
+  "type": "object",
+  "properties": {
+    "autonomy_level": {
+      "type": "number",
+      "enum": [
+        1,
+        2,
+        3
+      ],
+      "default": 1,
+      "description": "1 = New User (everything reviewed), 2 = Trusted (routine work runs automatically), 3 = Autonomous (the AI workforce runs the business, user checks in once a day)."
+    },
+    "task_autonomy": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "enum": [
+          "review",
+          "auto"
+        ]
+      },
+      "default": {},
+      "description": "Per-task-type autonomy override: task type ('emails', 'scheduling', 'call_lists', 'pipeline', 'social', 'content') -> 'review' (always show the user first) or 'auto' (run without asking)."
+    },
+    "communication_style": {
+      "type": "string",
+      "description": "How the user communicates \u2014 learned from their Gmail/Facebook. Feeds every AI on the site so drafts sound like the user wrote them."
+    },
+    "writing_habits": {
+      "type": "string",
+      "description": "Vocabulary, greetings, sign-offs, formatting habits observed in the user's own writing."
+    },
+    "business_summary": {
+      "type": "string",
+      "description": "What the user's business actually is and does \u2014 learned from Docs, Calendar, and email."
+    },
+    "brand_voice": {
+      "type": "string",
+      "description": "How the user presents their brand publicly \u2014 learned from Facebook posts and promotions."
+    },
+    "relationships": {
+      "type": "array",
+      "default": [],
+      "description": "People the user communicates with regularly and the context of each relationship.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "context": {
+            "type": "string",
+            "description": "Who they are to the user and what the ongoing conversations are about."
+          }
+        }
+      }
+    },
+    "ongoing_projects": {
+      "type": "array",
+      "default": [],
+      "description": "Projects, deals, and threads the user is actively working on.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "learning_log": {
+      "type": "array",
+      "default": [],
+      "description": "Every individual fact the AIs learned from the user's connected accounts \u2014 visible to the user, who can delete any entry.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string",
+            "description": "Service the fact was learned from: gmail, facebook, googledocs, googlecalendar."
+          },
+          "text": {
+            "type": "string"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "account_learnings": {
+      "type": "array",
+      "default": [],
+      "description": "Per-connected-account learning status: when each service was last ingested and the summary produced.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "service": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "learned_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "learned",
+              "error"
+            ],
+            "default": "learned"
+          }
+        }
+      }
+    },
+    "last_check_in": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the user last ran their daily check-in."
+    },
+    "checkin_history": {
+      "type": "array",
+      "default": [],
+      "description": "Past daily check-ins \u2014 what was done, what was pending, and the recommendations given.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "summary": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "rls": {
+    "create": {},
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

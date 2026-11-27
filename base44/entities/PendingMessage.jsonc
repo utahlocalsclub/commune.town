@@ -1,0 +1,266 @@
+{
+  "name": "PendingMessage",
+  "type": "object",
+  "properties": {
+    "channel": {
+      "type": "string",
+      "enum": [
+        "email",
+        "text",
+        "social",
+        "ad"
+      ],
+      "default": "email",
+      "description": "What kind of outgoing message this draft is."
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "sending",
+        "sent",
+        "skipped",
+        "failed"
+      ],
+      "default": "pending",
+      "description": "pending = waiting in the Today review queue; sent/skipped/failed after the user acts."
+    },
+    "source": {
+      "type": "string",
+      "default": "automation",
+      "description": "What created this draft: 'automation' (a workflow generated it) or 'ai_task' (the AI pre-wrote it for one of today's tasks)."
+    },
+    "task_id": {
+      "type": "string",
+      "description": "TodoItem this AI-drafted email was written for (source 'ai_task')."
+    },
+    "task_title": {
+      "type": "string",
+      "description": "Title of the task this draft is about \u2014 shown to the user while reviewing."
+    },
+    "to": {
+      "type": "string"
+    },
+    "subject": {
+      "type": "string"
+    },
+    "body": {
+      "type": "string",
+      "description": "Rendered body \u2014 HTML for email, plain text for text/social/ad. Placeholders already applied so the user reviews real content."
+    },
+    "contact_id": {
+      "type": "string"
+    },
+    "contact_name": {
+      "type": "string"
+    },
+    "automation_id": {
+      "type": "string"
+    },
+    "automation_name": {
+      "type": "string"
+    },
+    "enrollment_id": {
+      "type": "string"
+    },
+    "step_index": {
+      "type": "number"
+    },
+    "template_id": {
+      "type": "string"
+    },
+    "template_name": {
+      "type": "string"
+    },
+    "platform": {
+      "type": "string",
+      "description": "For social/ad drafts (facebook, instagram, \u2026)."
+    },
+    "attachments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "alt": {
+            "type": "string",
+            "description": "Alt text. Classified with the caption."
+          }
+        }
+      },
+      "default": []
+    },
+    "hashtags": {
+      "type": "string",
+      "description": "Social hashtags. Classified with the caption."
+    },
+    "media_text": {
+      "type": "string",
+      "description": "Text baked into the image or video. Classified with the caption."
+    },
+    "media_alt": {
+      "type": "string",
+      "description": "Media alt text. Classified with the caption."
+    },
+    "page_id": {
+      "type": "string",
+      "description": "Facebook Page id when platform is facebook."
+    },
+    "image_url": {
+      "type": "string",
+      "description": "Public image URL for an Instagram draft."
+    },
+    "link": {
+      "type": "string"
+    },
+    "author_urn": {
+      "type": "string"
+    },
+    "scheduled_for": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When set, a due draft can be released by the scheduler. Medical drafts still need an in-app human confirm first."
+    },
+    "auto_post": {
+      "type": "boolean",
+      "default": false,
+      "description": "When true, a non-medical draft may post with no human step on this account's own connection. Ignored when the draft is medical."
+    },
+    "medical_flag": {
+      "type": "boolean",
+      "description": "Server-owned. True when the caption, hashtags, or media text is medical. Clients cannot set this; a missing value is treated as medical.",
+      "rls": { "write": false }
+    },
+    "medical_reasons": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Server-owned reasons shown on Today. Clients cannot set this.",
+      "rls": { "write": false }
+    },
+    "review_required": {
+      "type": "boolean",
+      "description": "Server-owned. True when a human confirm is required before publish. Clients cannot set this.",
+      "rls": { "write": false }
+    },
+    "classified_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the server last classified this draft. Clients cannot set this.",
+      "rls": { "write": false }
+    },
+    "classifier_version": {
+      "type": "string",
+      "description": "Version of the term list that classified this draft. Clients cannot set this.",
+      "rls": { "write": false }
+    },
+    "content_hash": {
+      "type": "string",
+      "description": "Server hash of the classified text. Clients cannot set this.",
+      "rls": { "write": false }
+    },
+    "human_approved_by_id": {
+      "type": "string",
+      "description": "Server-owned. Set only by socialDraft after an in-app confirm nonce. Not an autonomy level, not an AI score, not a client write.",
+      "rls": { "write": false }
+    },
+    "human_approved_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Server-owned time of the in-app confirm. Clients cannot set this.",
+      "rls": { "write": false }
+    },
+    "approved_content_hash": {
+      "type": "string",
+      "description": "Hash that was confirmed. A later edit clears the approval. Clients cannot set this.",
+      "rls": { "write": false }
+    },
+    "publish_claimed_at": {
+      "type": "string",
+      "description": "Server lock so two jobs do not post the same draft. Clients cannot set this.",
+      "rls": { "write": false }
+    },
+    "sent_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "error_message": {
+      "type": "string"
+    },
+    "team_id": {
+      "type": "string"
+    },
+    "owner_user_id": {
+      "type": "string",
+      "description": "User who should see this draft in their Today review queue. Set when someone (including an admin) creates the draft on another user's behalf. Empty means the creator (created_by_id) owns it. Read, update, and delete follow this field in addition to created_by_id."
+    }
+  },
+  "required": [
+    "channel",
+    "status"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.owner_user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.team_id": "{{user.team_id}}"
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.owner_user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.team_id": "{{user.team_id}}"
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.owner_user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.team_id": "{{user.team_id}}"
+        }
+      ]
+    }
+  }
+}

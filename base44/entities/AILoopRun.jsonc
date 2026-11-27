@@ -1,0 +1,185 @@
+{
+  "name": "AILoopRun",
+  "type": "object",
+  "properties": {
+    "loop_id": {
+      "type": "string"
+    },
+    "loop_name": {
+      "type": "string"
+    },
+    "user_id": {
+      "type": "string",
+      "description": "Owner of the loop."
+    },
+    "trigger": {
+      "type": "string",
+      "enum": [
+        "scheduled",
+        "manual"
+      ],
+      "default": "scheduled"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending_approval",
+        "approved",
+        "rejected",
+        "auto_applied",
+        "failed"
+      ],
+      "default": "pending_approval",
+      "enumColors": [
+        "yellow",
+        "green",
+        "red",
+        "purple",
+        "red"
+      ]
+    },
+    "chain_outputs": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "object",
+        "properties": {
+          "agent_name": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "output": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "string"
+    },
+    "lesson": {
+      "type": "string",
+      "description": "What the AIs learned by comparing this run's results to the last one."
+    },
+    "proposed_actions": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "task",
+              "note"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "details": {
+            "type": "string"
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "due_in_days": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "data_snapshot": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "applied_task_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "feedback": {
+      "type": "string"
+    },
+    "rating": {
+      "type": "string",
+      "enum": [
+        "",
+        "good",
+        "bad"
+      ],
+      "default": ""
+    },
+    "decided_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "error": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "loop_id"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "$or": [
+        {
+          "data.user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "created_by_id": "{{user.id}}"
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.user_id": "{{user.id}}"
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "data.user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "created_by_id": "{{user.id}}"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "name": "Release Scheduled Social Drafts",
+  "description": "Releases social drafts whose scheduled_for time has arrived. Medical drafts are skipped unless a human confirmed that exact text in the app.",
+  "trigger": {
+    "condition": null,
+    "config": {
+      "trigger_type": "scheduled",
+      "events": [],
+      "schedule_mode": "recurring",
+      "cron_expression": "*/10 * * * *",
+      "one_time_date": null,
+      "timezone": "America/New_York",
+      "interval_value": null,
+      "interval_unit": null,
+      "interval_anchor": null,
+      "ends_type": "never",
+      "ends_on_date": null,
+      "ends_after_count": null
+    }
+  },
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "release_scheduled_social_drafts",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "release": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "socialDraft",
+            "args": { "action": "release_due" }
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Release due social drafts",
+            "description": "Medical drafts without an in-app confirm stay pending."
+          }
+        }
+      }
+    ]
+  }
+}
