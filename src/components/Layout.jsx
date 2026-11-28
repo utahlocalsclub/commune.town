@@ -6,7 +6,7 @@ import {
   LayoutDashboard, Presentation, Users, Zap, Workflow, BarChart3, Globe,
   LogOut, Menu, X, ChevronLeft, ChevronRight, Bot, Shield, Link2,
   Building2, Contact, CalendarDays, Activity, Mail, Sparkles, Phone,
-  MessageCircle, ChevronUp, User as UserIcon, Folder, Check, Image as ImageIcon, Database, Calculator, Facebook, FileText, Megaphone, UserPlus, Star, GraduationCap, Pencil, Settings as SettingsIcon, Crown, Search
+  MessageCircle, ChevronUp, User as UserIcon, Folder, Check, Image as ImageIcon, Database, Calculator, Facebook, FileText, Megaphone, UserPlus, Star, GraduationCap, Pencil, Settings as SettingsIcon, Crown, Search, Share2, Newspaper
 } from "lucide-react";
 import { PLAN_DISPLAY_NAMES } from "@/lib/plans";
 import { cn } from "@/lib/utils";
@@ -63,6 +63,10 @@ const navSections = [
     { icon: Star, label: "Listings & Reviews", path: "/listings" },
     { icon: Facebook, label: "Social Media", path: "/social" },
     { icon: Megaphone, label: "Meta Ads", path: "/meta-ads" },
+  ]},
+  { section: "Publishing", items: [
+    { icon: Share2, label: "Social", path: "/stack/social" },
+    { icon: Newspaper, label: "Newsletters", path: "/stack/newsletters" },
   ]},
 ];
 

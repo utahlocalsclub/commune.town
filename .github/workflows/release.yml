@@ -1,0 +1,105 @@
+name: Release
+
+# Publishes a GitHub Release, which `npm run check-update` reads from
+# /repos/utahlocalsclub/commune.town/releases/latest.
+#
+# Disabled unless BOTH of these are true:
+# 1. Repository variable RELEASE_ENABLED is exactly "true" (it is unset by default).
+# 2. The commune-release environment approves the job (add required reviewers
+#    before turning the variable on). A manual run must also type "publish".
+# Nothing in this workflow tags or publishes while the variable is unset.
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: Type publish to create a GitHub Release. Ignored unless RELEASE_ENABLED is true.
+        required: false
+        default: ""
+        type: string
+  workflow_run:
+    workflows: ["Test"]
+    types: [completed]
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
+    runs-on: ubuntu-latest
+    outputs:
+      publish: ${{ steps.decide.outputs.publish }}
+    steps:
+      - id: decide
+        env:
+          RELEASE_ENABLED: ${{ vars.RELEASE_ENABLED }}
+          CONFIRM: ${{ github.event.inputs.confirm }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          publish=false
+          if [ "${RELEASE_ENABLED}" != "true" ]; then
+            echo "Release publishing is disabled. RELEASE_ENABLED is unset or not 'true', so nothing will be tagged or published."
+          elif [ "${EVENT_NAME}" = "workflow_dispatch" ] && [ "${CONFIRM}" != "publish" ]; then
+            echo "Confirmation was not 'publish'. Nothing was published."
+          else
+            echo "Release gate is open. commune-release must still approve the publish job."
+            publish=true
+          fi
+          echo "publish=${publish}" >> "$GITHUB_OUTPUT"
+
+  publish:
+    needs: gate
+    if: needs.gate.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    environment: commune-release
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          token: ${{ secrets.RELEASE_TOKEN || github.token }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Choose the release version
+        id: plan
+        env:
+          RELEASE_ENABLED: "true"
+          GITHUB_TOKEN: ${{ secrets.RELEASE_TOKEN || github.token }}
+        run: node scripts/prepare-release.mjs --apply
+      - name: Tag and publish the GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN || github.token }}
+          TAG: ${{ steps.plan.outputs.tag }}
+          BUMP: ${{ steps.plan.outputs.bump }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ "$BUMP" = "true" ]; then
+            git add package.json
+            git commit -m "Release ${TAG} [skip ci]"
+            git push origin HEAD:main
+          fi
+          if git rev-parse -q --verify "refs/tags/${TAG}" >/dev/null; then
+            echo "Tag ${TAG} already exists. Nothing else was published."
+            exit 0
+          fi
+          social_tag="$(awk -F= '$1=="SOCIAL_TAG"{print $2}' stack/versions.env)"
+          newsletters_tag="$(awk -F= '$1=="NEWSLETTERS_TAG"{print $2}' stack/versions.env)"
+          cat > "$RUNNER_TEMP/notes.md" <<EOF
+          Commune.town ${TAG}
+
+          Bundled services in this release:
+
+          - Social: ${social_tag}
+          - Newsletters: ${newsletters_tag}
+
+          Installs check for this release with npm run check-update.
+          EOF
+          git tag "$TAG"
+          git push origin "$TAG"
+          gh release create "$TAG" --target main --title "$TAG" --notes-file "$RUNNER_TEMP/notes.md"

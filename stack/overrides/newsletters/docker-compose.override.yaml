@@ -1,0 +1,44 @@
+# Wrapper for Newsletters. Upstream source stays in stack/newsletters and is not modified.
+# Requires Docker Compose v2.24 or newer (!override, !reset).
+# Listens on 127.0.0.1:4000 with its own Postgres. Mail is captured locally
+# (mailbox viewer on 127.0.0.1:8025, SMTP on 1025) and is not delivered.
+
+services:
+  keila:
+    image: ${NEWSLETTERS_IMAGE}
+    pull_policy: missing
+    build: !reset null
+    restart: unless-stopped
+    ports: !override
+      - "127.0.0.1:4000:4000"
+    environment:
+      SECRET_KEY_BASE: ${NEWSLETTERS_SECRET_KEY_BASE}
+      DB_URL: postgres://postgres:${NEWSLETTERS_DB_PASSWORD}@postgres/postgres
+      URL_HOST: ${NEWSLETTERS_URL_HOST}
+      URL_PORT: ${NEWSLETTERS_URL_PORT}
+      URL_SCHEMA: ${NEWSLETTERS_URL_SCHEMA}
+      MAILER_SMTP_HOST: mailpit
+      MAILER_SMTP_PORT: "1025"
+      MAILER_SMTP_FROM_EMAIL: ${NEWSLETTERS_FROM_EMAIL}
+      MAILER_SMTP_AUTH_METHOD: "none"
+      MAILER_SMTP_TLS_MODE: "none"
+      MAILER_SMTP_VERIFY_SSL_HOST: "false"
+      DISABLE_UPDATE_CHECKS: "true"
+    depends_on: !override
+      - postgres
+      - mailpit
+
+  postgres:
+    restart: unless-stopped
+    # Own database, reachable only on the compose network (not the host's 5432).
+    ports: !override []
+    environment:
+      POSTGRES_PASSWORD: ${NEWSLETTERS_DB_PASSWORD}
+
+  mailpit:
+    image: axllent/mailpit:v1.34.0
+    pull_policy: missing
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8025:8025"
+      - "127.0.0.1:1025:1025"

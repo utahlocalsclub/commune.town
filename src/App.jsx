@@ -74,6 +74,7 @@ import LandingPageEditor from './pages/LandingPageEditor';
 import PublicLandingPage from './pages/PublicLandingPage';
 import DashboardLive from './pages/DashboardLive';
 import AddPhoto from './pages/AddPhoto';
+import StackService from './pages/StackService';
 
 const PUBLIC_ROUTE_PREFIXES = ["/thank-you", "/view/", "/s/", "/review/", "/legal", "/pricing", "/lp/", "/u/"];
 const PUBLIC_EXACT_ROUTES = ["/", "/hub"];
@@ -154,6 +155,8 @@ const AuthenticatedApp = () => {
         <Route path="/team-chat" element={<TeamChatPage />} />
         <Route path="/listings" element={<Listings />} />
         <Route path="/discord" element={<DiscordIntegration />} />
+        <Route path="/stack/social" element={<StackService />} />
+        <Route path="/stack/newsletters" element={<StackService />} />
         <Route path="/today" element={<Today />} />
         <Route path="/planner" element={<WeekPlanner />} />
           <Route path="/profile" element={<Profile />} />

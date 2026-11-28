@@ -1,0 +1,38 @@
+# Wrapper for Social. Upstream source stays in stack/social and is not modified.
+# Requires Docker Compose v2.24 or newer (!override).
+# Binds the app to 127.0.0.1:4010 and the background-job console to 127.0.0.1:4011.
+
+services:
+  postiz:
+    image: ${SOCIAL_IMAGE}
+    pull_policy: missing
+    ports: !override
+      - "127.0.0.1:4010:5000"
+    environment:
+      MAIN_URL: ${SOCIAL_PUBLIC_URL}
+      FRONTEND_URL: ${SOCIAL_PUBLIC_URL}
+      NEXT_PUBLIC_BACKEND_URL: ${SOCIAL_PUBLIC_URL}/api
+      JWT_SECRET: ${SOCIAL_JWT_SECRET}
+      DATABASE_URL: postgresql://postiz-user:${SOCIAL_DB_PASSWORD}@postiz-postgres:5432/postiz-db-local
+      # Supported sign-in label only. There is no supported setting that renames the product.
+      NEXT_PUBLIC_POSTIZ_OAUTH_DISPLAY_NAME: ${SOCIAL_OAUTH_DISPLAY_NAME:-}
+      NEXT_PUBLIC_POSTIZ_OAUTH_LOGO_URL: ${SOCIAL_OAUTH_LOGO_URL:-}
+
+  postiz-postgres:
+    environment:
+      POSTGRES_PASSWORD: ${SOCIAL_DB_PASSWORD}
+
+  temporal:
+    ports: !override
+      - "127.0.0.1:7233:7233"
+
+  temporal-ui:
+    ports: !override
+      - "127.0.0.1:4011:8080"
+    environment:
+      TEMPORAL_ADDRESS: temporal:7233
+      TEMPORAL_CORS_ORIGINS: ${SOCIAL_PUBLIC_URL}
+
+  # Upstream publishes a debug UI on 8969. Leave it off unless explicitly requested.
+  spotlight:
+    profiles: ["debug"]
