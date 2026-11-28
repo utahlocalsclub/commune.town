@@ -1,0 +1,8 @@
+[submodule "stack/social"]
+	path = stack/social
+	url = https://github.com/gitroomhq/postiz-app.git
+	shallow = true
+[submodule "stack/newsletters"]
+	path = stack/newsletters
+	url = https://github.com/pentacent/keila.git
+	shallow = true

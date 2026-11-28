@@ -35,6 +35,10 @@ base44/.app.jsonc
 .env.local
 .env.*.local
 !.env.example
+!**/.env.example
+
+# Launcher pid and frontend log
+.stack/
 *.pem
 *.key
 *service-account*.json

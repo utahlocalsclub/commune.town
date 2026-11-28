@@ -10,7 +10,10 @@
     "lint:fix": "eslint . --fix",
     "typecheck": "tsc -p ./jsconfig.json",
     "preview": "vite preview",
-    "check-update": "node scripts/check-update.mjs"
+    "test": "node scripts/test-medical-classifier.mjs && node scripts/stack-release-check.mjs --self-test && node scripts/stack-env.mjs --self-test && node scripts/prepare-release.mjs --self-test",
+    "check-update": "node scripts/check-update.mjs",
+    "stack": "bash scripts/stack.sh up",
+    "stack:down": "bash scripts/stack.sh down"
   },
   "dependencies": {
     "@base44/sdk": "^0.8.63",

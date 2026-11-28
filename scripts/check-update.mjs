@@ -28,7 +28,7 @@ const latest = await res.json();
 if (newer(latest.tag_name, local)) {
   console.log(`Update available: ${latest.tag_name} (you have v${local}).`);
   console.log(`Release notes: ${latest.html_url}`);
-  console.log("If you cloned with git:  git pull && npm install");
+  console.log("If you cloned with git:  git pull && git submodule update --init && npm install");
   console.log(`Otherwise download:      ${latest.zipball_url}`);
   process.exit(1);
 }

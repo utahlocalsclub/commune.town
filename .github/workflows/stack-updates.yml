@@ -1,0 +1,97 @@
+name: Stack updates
+
+# Looks for newer stable GitHub Releases of Social and Newsletters.
+# Prereleases and non-semver tags are ignored. A newer release opens a pull request
+# that moves the submodule pin and stack/versions.env. It does not publish Commune.town.
+on:
+  schedule:
+    - cron: "17 15 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: stack-updates
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          submodules: true
+          token: ${{ secrets.STACK_UPDATE_TOKEN || github.token }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - id: check
+        run: |
+          set -euo pipefail
+          set +e
+          node scripts/stack-release-check.mjs --check
+          status=$?
+          set -e
+          case "$status" in
+            0) echo "updates=false" >> "$GITHUB_OUTPUT" ;;
+            10) echo "updates=true" >> "$GITHUB_OUTPUT" ;;
+            *) exit "$status" ;;
+          esac
+
+      - name: Open an update pull request
+        if: steps.check.outputs.updates == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.STACK_UPDATE_TOKEN || github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          node scripts/stack-release-check.mjs --write
+          social_tag="$(awk -F= '$1=="SOCIAL_TAG"{print $2}' stack/versions.env)"
+          newsletters_tag="$(awk -F= '$1=="NEWSLETTERS_TAG"{print $2}' stack/versions.env)"
+          update_submodule() {
+            sub_path="$1"
+            tag="$2"
+            git -C "$sub_path" fetch --depth 1 origin "refs/tags/${tag}:refs/tags/${tag}"
+            git -C "$sub_path" checkout --detach "refs/tags/${tag}"
+          }
+          update_submodule stack/social "$social_tag"
+          update_submodule stack/newsletters "$newsletters_tag"
+          git add stack/versions.env stack/social stack/newsletters
+          if git diff --cached --quiet; then
+            echo "Pins already match the latest stable releases."
+            exit 0
+          fi
+          branch="stack-updates/social-${social_tag}-newsletters-${newsletters_tag}"
+          git checkout -B "$branch"
+          git commit -m "Update Social to ${social_tag} and Newsletters to ${newsletters_tag}."
+          if git ls-remote --exit-code --heads origin "$branch" >/dev/null 2>&1; then
+            git fetch origin "$branch"
+            git push --force-with-lease="refs/heads/${branch}:refs/heads/${branch}" origin "$branch"
+          else
+            git push -u origin "$branch"
+          fi
+          existing="$(gh pr list --head "$branch" --base main --state open --json number --jq '.[0].number')"
+          if [ -n "$existing" ] && [ "$existing" != "null" ]; then
+            echo "Pull request #${existing} is already open."
+            exit 0
+          fi
+          cat > "$RUNNER_TEMP/pr-body.md" <<EOF
+          Updates the bundled services to the newest stable upstream releases.
+
+          - Social: ${social_tag}
+          - Newsletters: ${newsletters_tag}
+
+          Prereleases were ignored. Upstream trees are still unmodified; only the submodule pointer and stack/versions.env change.
+
+          The Test workflow should run on this pull request. A pull request opened with the default GITHUB_TOKEN does not start other workflows. Set the repository secret STACK_UPDATE_TOKEN to a fine-grained token that can open pull requests, and include the Actions workflow permission, so Test starts on its own.
+          EOF
+          gh pr create \
+            --base main \
+            --head "$branch" \
+            --title "Update Social to ${social_tag} and Newsletters to ${newsletters_tag}" \
+            --body-file "$RUNNER_TEMP/pr-body.md"
